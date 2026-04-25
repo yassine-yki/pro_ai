@@ -1,0 +1,7 @@
+[
+  { "slug": "start-here", "title": "Start Here — The Complete Beginner's Guide", "description": "An opinionated single path for someone with no background. Exactly what to do, in what order, and what to skip." },
+  { "slug": "how-to-read-a-paper", "title": "How to Read an AI Research Paper", "description": "A step-by-step method for reading papers efficiently: abstract → introduction → conclusion → figures → skim methods → detailed read." },
+  { "slug": "notation-reference", "title": "Notation Reference", "description": "Every common math symbol used in AI papers with its name, plain-English meaning, and an example in AI context." },
+  { "slug": "parallel-approach", "title": "The Parallel AI + Math Approach", "description": "How to learn AI and math simultaneously using the 'AI concepts pull the math' philosophy." },
+  { "slug": "faq", "title": "Frequently Asked Questions", "description": "15 honest answers: Do I need a GPU? PyTorch or TensorFlow? How long does this take? Is a math degree required?" }
+]

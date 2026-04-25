@@ -1,0 +1,20 @@
+{
+  "name": "Advanced",
+  "slug": "advanced",
+  "color": "#D97706",
+  "tagline": "Transformers from scratch. RLHF. Reading papers.",
+  "hours": 120,
+  "prerequisites": "Intermediate track",
+  "modules": [
+    { "id": "M1", "title": "Transformer Architecture, Deeply", "time": "3 weeks", "topics": ["Self-Attention", "Multi-Head Attention", "Positional Encoding", "Layer Norm"], "requires": null, "description": "The full transformer derivation: self-attention from first principles, multi-head attention, positional encodings (absolute and rotary), layer normalisation, residual connections, and implementing everything from scratch." },
+    { "id": "M2", "title": "Large Language Models", "time": "3 weeks", "topics": ["Scaling Laws", "BPE", "Pretraining", "GPT", "Emergent Abilities"], "requires": "M1", "description": "Understanding LLMs: Kaplan and Chinchilla scaling laws, byte-pair encoding, pretraining objectives, the GPT family, emergent abilities, and in-context learning." },
+    { "id": "M3", "title": "Training at Scale", "time": "2 weeks", "topics": ["Mixed Precision", "Data Parallelism", "Gradient Checkpointing", "AdamW"], "requires": "M2", "description": "Making large models trainable: FP16/BF16 mixed precision, data and model parallelism, gradient checkpointing, AdamW and Lion optimisers, and distributed training." },
+    { "id": "M4", "title": "RLHF & Alignment", "time": "3 weeks", "topics": ["MDP", "PPO", "Reward Modelling", "Constitutional AI"], "requires": "M2", "description": "Aligning models with human values: MDPs and policy optimisation, PPO, reward modelling, Constitutional AI, RLAIF, and the open problems in alignment." },
+    { "id": "M5", "title": "Efficient Fine-tuning", "time": "2 weeks", "topics": ["LoRA", "QLoRA", "Adapters", "Prompt Tuning"], "requires": "M2", "description": "Parameter-efficient approaches: full vs parameter-efficient fine-tuning, LoRA and QLoRA, adapter layers, prompt and prefix tuning, and evaluation strategies." },
+    { "id": "M6", "title": "Computer Vision — Advanced", "time": "3 weeks", "topics": ["ViT", "CLIP", "Diffusion Models", "SAM"], "requires": "M1", "description": "Frontier vision: Vision Transformers, CLIP for multimodal understanding, diffusion models (DDPM and score matching), Stable Diffusion architecture, and Segment Anything." },
+    { "id": "M7", "title": "Generative Models", "time": "3 weeks", "topics": ["VAEs", "GANs", "Normalising Flows", "Diffusion Math"], "requires": "M1", "description": "The mathematics of generation: variational autoencoders, generative adversarial networks, normalising flows, diffusion model foundations, and evaluation metrics (FID, CLIP score)." },
+    { "id": "M8", "title": "Reinforcement Learning", "time": "3 weeks", "topics": ["Q-Learning", "DQN", "Policy Gradients", "Actor-Critic"], "requires": null, "description": "Learning from interaction: value functions, Q-learning and DQN, policy gradient methods, actor-critic architectures, and model-based RL." },
+    { "id": "M9", "title": "Interpretability & Safety", "time": "2 weeks", "topics": ["Mechanistic Interp", "Sparse Autoencoders", "Adversarial Examples", "Red-teaming"], "requires": "M2", "description": "Understanding and securing models: mechanistic interpretability, attention visualisation, sparse autoencoders, adversarial robustness, and red-teaming LLMs." },
+    { "id": "M10", "title": "Reading & Doing Research", "time": "2 weeks", "topics": ["Paper Reading", "Reproducing Results", "Open Source"], "requires": "all", "description": "Becoming a researcher: systematic paper reading, reproducing published results, writing summaries, identifying weaknesses, and contributing to open-source AI." }
+  ]
+}

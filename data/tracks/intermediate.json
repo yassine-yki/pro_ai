@@ -1,0 +1,19 @@
+{
+  "name": "Intermediate",
+  "slug": "intermediate",
+  "color": "#059669",
+  "tagline": "Build and train real models in PyTorch.",
+  "hours": 80,
+  "prerequisites": "Python basics + Beginner track",
+  "modules": [
+    { "id": "M1", "title": "Python & Data Tools", "time": "2 weeks", "topics": ["NumPy", "Pandas", "Matplotlib", "Train/Val/Test"], "requires": null, "description": "Essential Python libraries for data science: NumPy for numerical computing, Pandas for data manipulation, Matplotlib for visualization, and proper data splitting." },
+    { "id": "M2", "title": "Core ML Algorithms", "time": "3 weeks", "topics": ["Linear Regression", "Decision Trees", "SVM", "k-NN", "k-Means"], "requires": "M1", "description": "The classical algorithms: linear and logistic regression, decision trees and random forests, support vector machines, k-nearest neighbours, and k-means clustering." },
+    { "id": "M3", "title": "Neural Networks in Code", "time": "3 weeks", "topics": ["Perceptron", "Activation Functions", "Backpropagation", "PyTorch"], "requires": "M2", "description": "From perceptrons to deep networks: activation functions, forward pass, loss functions, and implementing backpropagation from scratch in PyTorch." },
+    { "id": "M4", "title": "Training in Practice", "time": "2 weeks", "topics": ["SGD", "Learning Rate", "Dropout", "Batch Norm"], "requires": "M3", "description": "Making training work: SGD variants, learning rate schedules, dropout, L1/L2 regularisation, batch normalisation, and early stopping." },
+    { "id": "M5", "title": "Convolutional Neural Networks", "time": "3 weeks", "topics": ["Convolution", "Pooling", "ResNet", "Transfer Learning"], "requires": "M4", "description": "Vision with deep learning: convolution and pooling operations, building CNNs in PyTorch, LeNet to ResNet, transfer learning, and an image classification project." },
+    { "id": "M6", "title": "Sequence Models & NLP Basics", "time": "3 weeks", "topics": ["Tokenisation", "Word2Vec", "RNNs", "LSTMs"], "requires": "M4", "description": "Processing sequences: tokenisation, word embeddings, recurrent neural networks, LSTMs and GRUs, and building a sentiment analysis model." },
+    { "id": "M7", "title": "Evaluation & Model Selection", "time": "1 week", "topics": ["Precision", "Recall", "F1", "ROC-AUC", "Cross-Validation"], "requires": "M2", "description": "Measuring model quality: accuracy, precision, recall, F1, ROC curves, confusion matrices, cross-validation, and the bias-variance tradeoff." },
+    { "id": "M8", "title": "Intro to Transformers", "time": "2 weeks", "topics": ["Attention", "BERT", "GPT", "Hugging Face"], "requires": "M6", "description": "The attention revolution: the attention mechanism explained, BERT vs GPT architectures, using Hugging Face Transformers, and fine-tuning a pretrained model." },
+    { "id": "M9", "title": "Capstone Project", "time": "2 weeks", "topics": ["Data Cleaning", "EDA", "Model Selection", "Write-up"], "requires": "all", "description": "Apply everything: choose a real problem, clean and explore data, select and train models, evaluate rigorously, and write up your findings." }
+  ]
+}
