@@ -1,7 +1,7 @@
 # AI Atlas
 
 > Learn AI. In order.
-
+https://pro-ai-ten.vercel.app/
 A structured educational website for learning artificial intelligence — from complete beginner to reading research papers. Built with Next.js 14 (App Router), Tailwind CSS, and Supabase.
 
 ---
