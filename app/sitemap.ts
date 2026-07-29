@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/tracks",
     "/math",
+    "/math/linear-algebra",
     "/library",
     "/resources",
     "/glossary",

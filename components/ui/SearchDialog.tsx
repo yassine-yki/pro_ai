@@ -36,7 +36,14 @@ function buildSearchIndex(): SearchItem[] {
   });
 
   getAllMathTopics().forEach((m) => {
-    items.push({ type: "Math", label: m.title, href: `/math#${m.slug}` });
+    items.push({
+      type: "Math",
+      label: m.title,
+      href:
+        m.slug === "linear-algebra"
+          ? `/math/${m.slug}`
+          : `/math#${m.slug}`,
+    });
   });
 
   getAllResources().forEach((r) => {
