@@ -39,10 +39,7 @@ function buildSearchIndex(): SearchItem[] {
     items.push({
       type: "Math",
       label: m.title,
-      href:
-        m.slug === "linear-algebra"
-          ? `/math/${m.slug}`
-          : `/math#${m.slug}`,
+      href: `/math/${m.slug}`,
     });
   });
 

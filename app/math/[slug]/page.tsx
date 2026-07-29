@@ -21,11 +21,13 @@ import {
   WorkedExample,
 } from "@/components/math/LessonPrimitives";
 import { MatrixPlayground } from "@/components/math/MatrixPlayground";
+import { MathTopicLesson } from "@/components/math/MathTopicLesson";
+import { remainingMathLessons } from "@/components/math/OtherMathLessons";
 import {
   DotProductPlayground,
   VectorPlayground,
 } from "@/components/math/VectorPlayground";
-import { getMathTopic } from "@/lib/data";
+import { getAllMathTopics, getMathTopic } from "@/lib/data";
 
 const lessonSlug = "linear-algebra";
 
@@ -40,7 +42,7 @@ const outline = [
 ] as const;
 
 export function generateStaticParams() {
-  return [{ slug: lessonSlug }];
+  return getAllMathTopics().map((topic) => ({ slug: topic.slug }));
 }
 
 export const dynamicParams = false;
@@ -65,10 +67,15 @@ export default function MathLessonPage({
 }: {
   params: { slug: string };
 }) {
-  if (params.slug !== lessonSlug) notFound();
-
   const topic = getMathTopic(params.slug);
   if (!topic) notFound();
+
+  const expandedLesson = remainingMathLessons[params.slug];
+  if (expandedLesson) {
+    return <MathTopicLesson topic={topic} lesson={expandedLesson} />;
+  }
+
+  if (params.slug !== lessonSlug) notFound();
 
   return (
     <main>

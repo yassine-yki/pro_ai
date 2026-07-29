@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPapers, getAllTracks } from "@/lib/data";
+import { getAllMathTopics, getAllPapers, getAllTracks } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/tracks",
     "/math",
-    "/math/linear-algebra",
     "/library",
     "/resources",
     "/glossary",
@@ -25,7 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (paper) => `/library/${paper.slug}`
   );
 
-  return [...staticRoutes, ...trackRoutes, ...paperRoutes].map((path) => ({
+  const mathRoutes = getAllMathTopics().map(
+    (topic) => `/math/${topic.slug}`
+  );
+
+  return [...staticRoutes, ...trackRoutes, ...mathRoutes, ...paperRoutes].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: path === "" ? "weekly" : "monthly",

@@ -41,7 +41,7 @@ export default function MathPage() {
                 </div>
               </div>
               <div className="border-x border-border">
-                <div className="font-display text-3xl">3</div>
+                <div className="font-display text-3xl">8</div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">
                   Interactives
                 </div>
@@ -67,21 +67,21 @@ export default function MathPage() {
               </h2>
             </div>
             <p className="hidden max-w-[330px] text-sm leading-relaxed text-text-secondary md:block">
-              Linear algebra is ready now. The remaining lessons will follow
-              the same visual, worked-example format.
+              Six complete lessons connect mathematical intuition to the
+              calculations used by modern AI systems.
             </p>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
             {topics.map((topic, index) => {
-              const published = topic.slug === "linear-algebra";
+              const featured = topic.slug === "linear-algebra";
 
               return (
                 <article
                   key={topic.slug}
                   id={topic.slug}
                   className={`card relative overflow-hidden ${
-                    published ? "border-accent/35 md:col-span-2" : ""
+                    featured ? "border-accent/35 md:col-span-2" : ""
                   }`}
                 >
                   <div className="mb-5 flex items-start justify-between gap-4">
@@ -91,8 +91,8 @@ export default function MathPage() {
                       </div>
                       <h3 className="font-display text-3xl">{topic.title}</h3>
                     </div>
-                    <span className={`tag ${published ? "tag-accent" : ""}`}>
-                      {published ? "Full lesson" : "Planned"}
+                    <span className={`tag ${featured ? "tag-accent" : ""}`}>
+                      Full lesson
                     </span>
                   </div>
 
@@ -144,16 +144,14 @@ export default function MathPage() {
                     {topic.tracks.length > 1 ? "s" : ""}
                   </div>
 
-                  {published && (
-                    <Link
-                      href={`/math/${topic.slug}`}
-                      className="btn btn-primary mt-6 w-full sm:w-auto"
-                    >
-                      <BookOpen size={16} />
-                      Start visual lesson
-                      <ArrowRight size={16} />
-                    </Link>
-                  )}
+                  <Link
+                    href={`/math/${topic.slug}`}
+                    className="btn btn-primary mt-6 w-full sm:w-auto"
+                  >
+                    <BookOpen size={16} />
+                    Start visual lesson
+                    <ArrowRight size={16} />
+                  </Link>
                 </article>
               );
             })}

@@ -3,7 +3,14 @@
 import { useState } from "react";
 import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 
-const questions = [
+export interface KnowledgeQuestion {
+  prompt: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
+
+const linearAlgebraQuestions: KnowledgeQuestion[] = [
   {
     prompt: "What does the dot product measure geometrically?",
     options: [
@@ -39,7 +46,11 @@ const questions = [
   },
 ];
 
-export function KnowledgeCheck() {
+export function KnowledgeCheck({
+  questions = linearAlgebraQuestions,
+}: {
+  questions?: KnowledgeQuestion[];
+}) {
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
   return (
