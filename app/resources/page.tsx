@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { getAllResources, getResourceTypes } from "@/lib/data";
 import { FilterPills } from "@/components/ui/FilterPills";
 

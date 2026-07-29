@@ -18,7 +18,10 @@ export default function GlossaryPage() {
   );
 
   const letters = useMemo(
-    () => [...new Set(filtered.map((g) => g.term[0].toUpperCase()))].sort(),
+    () =>
+      Array.from(
+        new Set(filtered.map((g) => g.term[0].toUpperCase()))
+      ).sort(),
     [filtered]
   );
 

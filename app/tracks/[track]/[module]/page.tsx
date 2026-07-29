@@ -1,10 +1,16 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Clock, Lock } from "lucide-react";
-import { getModule, getTrackSlugs, getTrack, getAllPapers } from "@/lib/data";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Lightbulb,
+} from "lucide-react";
+import { getAllPapers, getModule, getTrack, getTrackSlugs } from "@/lib/data";
 import type { TrackSlug } from "@/lib/types";
-import { TopicTag } from "@/components/ui/TopicTag";
 import { MathConnectionBox } from "@/components/tracks/MathConnectionBox";
+import { StudyChecklist } from "@/components/tracks/StudyChecklist";
 
 interface Props {
   params: Promise<{ track: string; module: string }>;
@@ -15,8 +21,8 @@ export async function generateStaticParams() {
   for (const slug of getTrackSlugs()) {
     const track = getTrack(slug);
     if (!track) continue;
-    for (const mod of track.modules) {
-      params.push({ track: slug, module: mod.id });
+    for (const lesson of track.modules) {
+      params.push({ track: slug, module: lesson.id });
     }
   }
   return params;
@@ -26,7 +32,7 @@ export async function generateMetadata({ params }: Props) {
   const { track, module: moduleId } = await params;
   const result = getModule(track as TrackSlug, moduleId);
   if (!result) return { title: "Module Not Found" };
-  return { title: `${result.module.id}: ${result.module.title} — AI Atlas` };
+  return { title: `${result.module.id}: ${result.module.title}` };
 }
 
 export default async function ModulePage({ params }: Props) {
@@ -34,124 +40,200 @@ export default async function ModulePage({ params }: Props) {
   const result = getModule(trackSlug as TrackSlug, moduleId);
   if (!result) notFound();
 
-  const { module: mod, track, prev, next } = result;
-
-  // Find related papers
-  const allPapers = getAllPapers();
-  const relatedPapers = allPapers
-    .filter((p) =>
-      mod.topics.some(
+  const { module: lesson, track, index, prev, next } = result;
+  const relatedPapers = getAllPapers()
+    .filter((paper) =>
+      lesson.topics.some(
         (topic) =>
-          p.summary.toLowerCase().includes(topic.toLowerCase()) ||
-          p.category.toLowerCase().includes(topic.toLowerCase())
+          paper.summary.toLowerCase().includes(topic.toLowerCase()) ||
+          paper.category.toLowerCase().includes(topic.toLowerCase())
       )
     )
     .slice(0, 3);
 
   return (
-    <section className="py-20">
-      <div className="container-content">
-        {/* Breadcrumb */}
-        <nav className="mb-6 text-[13px] text-text-secondary">
-          <Link href="/" className="text-text-secondary no-underline hover:text-text">Home</Link>
-          {" > "}
-          <Link href="/tracks" className="text-text-secondary no-underline hover:text-text">Tracks</Link>
-          {" > "}
-          <Link href={`/tracks/${track.slug}`} className="text-text-secondary no-underline hover:text-text">
+    <section className="py-12 sm:py-16">
+      <div className="container-wide">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-text-secondary"
+        >
+          <Link href="/tracks" className="no-underline hover:text-text">
+            Tracks
+          </Link>
+          <span>/</span>
+          <Link
+            href={`/tracks/${track.slug}`}
+            className="no-underline hover:text-text"
+          >
             {track.name}
           </Link>
-          {" > "}
-          <span className="text-text">{mod.id}</span>
+          <span>/</span>
+          <span className="text-text">{lesson.id}</span>
         </nav>
 
-        {/* Header */}
-        <div className="mb-10 border-l-4 pl-5" style={{ borderColor: track.color }}>
-          <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: track.color }}>
-            {track.name} · {mod.id}
+        <header className="mb-12 max-w-[880px]">
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <span
+              className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
+              style={{
+                backgroundColor: `${track.color}16`,
+                color: track.color,
+              }}
+            >
+              Module {index + 1} of {track.modules.length}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-sm text-text-secondary">
+              <Clock size={15} /> {lesson.time}
+            </span>
           </div>
-          <h1 className="mb-2 font-display text-4xl leading-tight">{mod.title}</h1>
-          <div className="flex items-center gap-3 text-sm text-text-secondary">
-            <span className="flex items-center gap-1"><Clock size={14} /> {mod.time}</span>
-          </div>
-        </div>
+          <h1 className="font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.93] tracking-[-0.03em]">
+            {lesson.title}
+          </h1>
+          <p className="mt-6 max-w-[760px] text-lg leading-relaxed text-text-secondary">
+            {lesson.description}
+          </p>
+        </header>
 
-        {/* Topics */}
-        <div className="mb-8 flex flex-wrap gap-2">
-          {mod.topics.map((topic) => <TopicTag key={topic} label={topic} />)}
-        </div>
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_310px]">
+          <div className="min-w-0">
+            {lesson.requires && (
+              <div className="mb-8 flex gap-3 rounded-2xl border border-border bg-surface-soft p-4 text-sm">
+                <Lightbulb size={19} className="mt-0.5 shrink-0 text-accent" />
+                <p>
+                  <strong>Before you begin:</strong>{" "}
+                  {lesson.requires === "all" ? (
+                    "Complete the previous modules so this material has a firm base."
+                  ) : (
+                    <>
+                      Be comfortable with{" "}
+                      <Link
+                        href={`/tracks/${track.slug}/${lesson.requires}`}
+                        className="font-semibold text-accent"
+                      >
+                        Module {lesson.requires}
+                      </Link>
+                      .
+                    </>
+                  )}
+                </p>
+              </div>
+            )}
 
-        {/* Prerequisites */}
-        {mod.requires && (
-          <div className="mb-8 rounded-xl border border-border bg-surface p-4 text-sm">
-            <strong>Prerequisites:</strong> Before this module, make sure you understand{" "}
-            {mod.requires === "all" ? (
-              <span>all previous modules</span>
-            ) : (
-              <Link href={`/tracks/${track.slug}/${mod.requires}`} className="font-semibold text-accent">
-                Module {mod.requires}
-              </Link>
+            <div className="mb-12 rounded-[22px] border border-border bg-surface p-6 sm:p-8">
+              <div className="eyebrow mb-4">What you will be able to do</div>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {lesson.topics.map((topic) => (
+                  <li key={topic} className="flex gap-2 text-sm leading-relaxed">
+                    <CheckCircle2
+                      size={17}
+                      className="mt-0.5 shrink-0"
+                      style={{ color: track.color }}
+                    />
+                    Explain <strong>{topic}</strong> in your own words and connect
+                    it to the module&apos;s main idea.
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <div className="mb-8">
+                <div className="eyebrow mb-2">Lesson map</div>
+                <h2 className="font-display text-4xl">Build the mental model</h2>
+                <p className="mt-3 max-w-[680px] text-sm leading-relaxed text-text-secondary">
+                  Move through one concept at a time. Pause after each section and
+                  explain it without looking before checking it off.
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                {lesson.topics.map((topic, topicIndex) => (
+                  <article
+                    key={topic}
+                    className="rounded-[20px] border border-border bg-surface p-6 sm:p-8"
+                  >
+                    <div className="mb-5 flex items-center gap-3">
+                      <span
+                        className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white"
+                        style={{ backgroundColor: track.color }}
+                      >
+                        {topicIndex + 1}
+                      </span>
+                      <h3 className="text-xl font-bold">{topic}</h3>
+                    </div>
+                    <p className="leading-relaxed text-text-secondary">
+                      Explore {topic.toLowerCase()} as part of {lesson.title.toLowerCase()}.
+                      Focus first on the intuition, then the mechanism, and finally
+                      where the idea succeeds or breaks down in practice.
+                    </p>
+                    <div className="mt-6 rounded-xl bg-surface-soft p-4 text-sm">
+                      <strong>Retrieval prompt:</strong> How would you explain {topic.toLowerCase()} to
+                      someone who understands the previous concept but has never
+                      encountered this one?
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="my-10">
+              <MathConnectionBox />
+            </div>
+
+            {relatedPapers.length > 0 && (
+              <div className="mb-10">
+                <div className="eyebrow mb-2">Go deeper</div>
+                <h2 className="mb-5 font-display text-3xl">Related papers</h2>
+                <div className="grid gap-3">
+                  {relatedPapers.map((paper) => (
+                    <Link
+                      key={paper.slug}
+                      href={`/library/${paper.slug}`}
+                      className="card group flex items-center justify-between gap-4 p-4 no-underline"
+                    >
+                      <span>
+                        <span className="block text-[15px] font-bold text-text">
+                          {paper.title}
+                        </span>
+                        <span className="mt-1 block text-xs text-text-secondary">
+                          {paper.authors} · {paper.year}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        size={17}
+                        className="shrink-0 text-text-secondary transition group-hover:translate-x-1"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
-        )}
 
-        {/* Content */}
-        <div className="mb-10 text-base leading-relaxed">
-          <p className="mb-6">{mod.description}</p>
-          <p className="mb-8 text-text-secondary">
-            This module covers {mod.topics.length} key topics that build on each other
-            sequentially. Take your time with each concept — understanding deeply at this
-            stage pays dividends in every module that follows.
-          </p>
-
-          {mod.topics.map((topic, i) => (
-            <div
-              key={topic}
-              className={`mb-8 pb-8 ${i < mod.topics.length - 1 ? "border-b border-border" : ""}`}
-            >
-              <h3 className="mb-3 text-xl font-semibold">{topic}</h3>
-              <p className="text-text-secondary">
-                A comprehensive exploration of {topic.toLowerCase()} and its role in{" "}
-                {track.name.toLowerCase()}-level AI understanding. This topic connects
-                directly to concepts you&apos;ll encounter in later modules and in the
-                research literature.
-              </p>
-              {/* MDX content will be loaded here — see MDX_SETUP.md */}
-            </div>
-          ))}
-        </div>
-
-        {/* Math connection */}
-        <div className="mb-10">
-          <MathConnectionBox />
-        </div>
-
-        {/* Related papers */}
-        {relatedPapers.length > 0 && (
-          <div className="mb-10">
-            <h3 className="mb-4 text-lg font-semibold">Related Papers</h3>
-            <div className="flex flex-col gap-3">
-              {relatedPapers.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/library/${p.slug}`}
-                  className="card block p-4 no-underline"
-                >
-                  <div className="text-[15px] font-semibold text-text">{p.title}</div>
-                  <div className="mt-1 text-[13px] text-text-secondary">
-                    {p.authors} · {p.year}
-                  </div>
-                </Link>
-              ))}
+          <div className="space-y-4 lg:sticky lg:top-24">
+            <StudyChecklist
+              storageKey={`${track.slug}:${lesson.id}`}
+              topics={lesson.topics}
+              color={track.color}
+            />
+            <div className="rounded-[20px] border border-border bg-surface p-5">
+              <div className="eyebrow mb-3">Study rhythm</div>
+              <ol className="space-y-3 text-sm text-text-secondary">
+                <li><strong className="text-text">1.</strong> Read for the main idea.</li>
+                <li><strong className="text-text">2.</strong> Close the page and recall it.</li>
+                <li><strong className="text-text">3.</strong> Revisit what felt fuzzy.</li>
+                <li><strong className="text-text">4.</strong> Mark the concept complete.</li>
+              </ol>
             </div>
           </div>
-        )}
+        </div>
 
-        {/* Prev / Next navigation */}
-        <div className="flex justify-between border-t border-border pt-8">
+        <div className="mt-14 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
           {prev ? (
             <Link
               href={`/tracks/${track.slug}/${prev.id}`}
-              className="btn btn-ghost no-underline"
+              className="btn btn-ghost justify-start"
             >
               <ArrowLeft size={16} /> {prev.id}: {prev.title}
             </Link>
@@ -161,12 +243,17 @@ export default async function ModulePage({ params }: Props) {
           {next ? (
             <Link
               href={`/tracks/${track.slug}/${next.id}`}
-              className="btn btn-primary no-underline"
+              className="btn btn-primary justify-end sm:justify-self-end"
             >
               {next.id}: {next.title} <ArrowRight size={16} />
             </Link>
           ) : (
-            <div />
+            <Link
+              href="/tracks"
+              className="btn btn-primary justify-end sm:justify-self-end"
+            >
+              Choose another track <ArrowRight size={16} />
+            </Link>
           )}
         </div>
       </div>

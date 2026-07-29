@@ -133,12 +133,28 @@ The project is designed so MDX slots in without touching existing routes.
 
 ## Deployment
 
+Run the complete release check locally:
+
 ```bash
-npm run build
+npm run check
 ```
 
-Deploy to Vercel, Netlify, or any Node.js host. Make sure to set the
-environment variables in your hosting dashboard.
+The repository includes:
+
+- `vercel.json` for reproducible Vercel installs and builds
+- `.nvmrc` pinned to Node.js 20
+- a GitHub Actions workflow that runs lint, type checking, tests, and build
+- a generated sitemap, robots policy, web manifest, and social preview
+
+For Vercel, import the repository and add:
+
+```text
+NEXT_PUBLIC_SITE_URL=https://your-domain.example
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
+Pull requests and pushes to `main` are validated automatically before release.
 
 ---
 

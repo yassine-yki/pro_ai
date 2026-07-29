@@ -1,0 +1,9 @@
+{
+  "name": "AI Atlas",
+  "short_name": "AI Atlas",
+  "description": "A structured path from AI first principles to research.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f8f5",
+  "theme_color": "#3c52d9"
+}

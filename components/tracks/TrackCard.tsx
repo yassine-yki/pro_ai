@@ -2,31 +2,50 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Track } from "@/lib/types";
 
-export function TrackCard({ track }: { track: Track }) {
+export function TrackCard({ track, step }: { track: Track; step?: number }) {
   return (
     <Link
       href={`/tracks/${track.slug}`}
-      className="card block text-left no-underline"
-      style={{ borderTop: `3px solid ${track.color}` }}
+      className="card group relative block min-h-[290px] overflow-hidden text-left no-underline"
     >
       <div
-        className="mb-2 text-xs font-semibold uppercase tracking-wider"
-        style={{ color: track.color }}
-      >
-        {track.name}
+        className="absolute inset-x-0 top-0 h-1"
+        style={{ backgroundColor: track.color }}
+      />
+      <div className="mb-12 flex items-center justify-between">
+        <span
+          className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
+          style={{
+            backgroundColor: `${track.color}16`,
+            color: track.color,
+          }}
+        >
+          {track.name}
+        </span>
+        {step && (
+          <span className="font-display text-3xl text-text-secondary/35">
+            0{step}
+          </span>
+        )}
       </div>
-      <p className="mb-4 text-[15px] leading-relaxed text-text-secondary">
+      <h3 className="mb-3 font-display text-[2rem] leading-[1.05] text-text">
         {track.tagline}
-      </p>
-      <div className="mb-4 text-[13px] text-text-secondary">
+      </h3>
+      <div className="mb-7 text-[13px] text-text-secondary">
         {track.modules.length} modules · ~{track.hours} hours ·{" "}
-        {track.prerequisites === "None" ? "No prerequisites" : track.prerequisites}
+        {track.prerequisites === "None"
+          ? "No prerequisites"
+          : track.prerequisites}
       </div>
       <span
-        className="inline-flex items-center gap-1.5 text-sm font-medium"
+        className="absolute bottom-6 inline-flex items-center gap-1.5 text-sm font-bold"
         style={{ color: track.color }}
       >
-        Start here <ArrowRight size={16} />
+        Explore track{" "}
+        <ArrowRight
+          size={16}
+          className="transition group-hover:translate-x-1"
+        />
       </span>
     </Link>
   );

@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // MDX support can be added later — see MDX_SETUP.md
+  reactStrictMode: true,
+  poweredByHeader: false,
+  compress: true,
 };
 
 module.exports = nextConfig;

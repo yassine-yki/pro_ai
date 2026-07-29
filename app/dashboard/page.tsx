@@ -5,6 +5,11 @@ import { getUserProgress, getPaperBookmarks, getResourceBookmarks } from "@/lib/
 import { getAllTracks, getPaper, getAllResources } from "@/lib/data";
 import { ProgressBar } from "@/components/tracks/ProgressBar";
 import { LogoutButton } from "./LogoutButton";
+import type {
+  PaperBookmark,
+  ResourceBookmark,
+  UserProgress,
+} from "@/lib/types";
 
 export const metadata = { title: "Dashboard — AI Atlas" };
 
@@ -19,7 +24,9 @@ export default async function DashboardPage() {
   }
 
   // Fetch user data
-  let progress, paperBookmarks, resourceBookmarks;
+  let progress: UserProgress[] = [];
+  let paperBookmarks: PaperBookmark[] = [];
+  let resourceBookmarks: ResourceBookmark[] = [];
   try {
     [progress, paperBookmarks, resourceBookmarks] = await Promise.all([
       getUserProgress(supabase, user.id),
@@ -28,13 +35,16 @@ export default async function DashboardPage() {
     ]);
   } catch {
     // Tables may not exist yet — show empty state
-    progress = [];
-    paperBookmarks = [];
-    resourceBookmarks = [];
+    // Keep the dashboard useful while a new Supabase project is being set up.
   }
 
   const tracks = getAllTracks();
   const allResources = getAllResources();
+  const bookmarkedResources = resourceBookmarks
+    .map((bookmark) =>
+      allResources.find((resource) => resource.id === bookmark.resource_id)
+    )
+    .filter((resource) => resource !== undefined);
 
   // Calculate progress per track
   const trackProgress = tracks.map((track) => {
@@ -173,6 +183,41 @@ export default async function DashboardPage() {
                       </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Bookmarked resources */}
+          <div>
+            <h2 className="mb-4 text-lg font-semibold">
+              Saved Resources ({bookmarkedResources.length})
+            </h2>
+            {bookmarkedResources.length === 0 ? (
+              <p className="text-sm text-text-secondary">
+                Nothing saved yet. Explore the{" "}
+                <Link href="/resources" className="text-accent">
+                  resource shelf
+                </Link>{" "}
+                when you need a course, tool, or deeper explanation.
+              </p>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {bookmarkedResources.map((resource) => (
+                  <a
+                    key={resource.id}
+                    href={resource.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="card block p-3 no-underline"
+                  >
+                    <div className="text-sm font-semibold text-text">
+                      {resource.name}
+                    </div>
+                    <div className="mt-0.5 text-xs text-text-secondary">
+                      {resource.type} · {resource.level}
+                    </div>
+                  </a>
                 ))}
               </div>
             )}

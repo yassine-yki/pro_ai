@@ -1,45 +1,63 @@
 import Link from "next/link";
-import { Clock, Lock } from "lucide-react";
+import { ArrowRight, Clock, LockKeyhole } from "lucide-react";
 import type { Module } from "@/lib/types";
-import { TopicTag } from "@/components/ui/TopicTag";
 
 interface ModuleCardProps {
   module: Module;
   trackSlug: string;
   trackColor: string;
+  index?: number;
 }
 
-export function ModuleCard({ module, trackSlug, trackColor }: ModuleCardProps) {
+export function ModuleCard({
+  module,
+  trackSlug,
+  trackColor,
+  index,
+}: ModuleCardProps) {
   return (
     <Link
       href={`/tracks/${trackSlug}/${module.id}`}
-      className="card block no-underline"
+      className="card group grid gap-4 no-underline sm:grid-cols-[58px_1fr_auto] sm:items-center"
     >
-      <div className="mb-2 flex items-start justify-between">
-        <div>
-          <span className="mr-2 text-[13px] font-semibold" style={{ color: trackColor }}>
+      <div
+        className="flex h-12 w-12 items-center justify-center rounded-2xl text-sm font-bold"
+        style={{ backgroundColor: `${trackColor}16`, color: trackColor }}
+      >
+        {String((index ?? 0) + 1).padStart(2, "0")}
+      </div>
+      <div>
+        <div className="mb-1 flex flex-wrap items-center gap-2">
+          <span
+            className="text-xs font-bold uppercase tracking-wider"
+            style={{ color: trackColor }}
+          >
             {module.id}
           </span>
-          <span className="text-[17px] font-semibold text-text">{module.title}</span>
+          <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
+            <Clock size={13} /> {module.time}
+          </span>
+          {module.requires && (
+            <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
+              <LockKeyhole size={12} />{" "}
+              {module.requires === "all" ? "Previous modules" : module.requires}
+            </span>
+          )}
         </div>
-        <div className="flex shrink-0 items-center gap-1 text-[13px] text-text-secondary">
-          <Clock size={14} /> {module.time}
+        <h2 className="text-lg font-bold text-text">{module.title}</h2>
+        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-text-secondary">
+          {module.description}
+        </p>
+        <div className="mt-3 text-xs font-semibold text-text-secondary">
+          {module.topics.length} concepts · {module.topics.slice(0, 3).join(" · ")}
         </div>
       </div>
-
-      <p className="mb-3 text-sm leading-relaxed text-text-secondary">{module.description}</p>
-
-      <div className="flex flex-wrap gap-1.5">
-        {module.topics.map((topic) => (
-          <TopicTag key={topic} label={topic} />
-        ))}
-      </div>
-
-      {module.requires && (
-        <div className="mt-3 flex items-center gap-1 text-[13px] text-text-secondary">
-          <Lock size={14} /> Requires {module.requires === "all" ? "all previous modules" : module.requires}
-        </div>
-      )}
+      <span
+        className="hidden h-10 w-10 items-center justify-center rounded-full border border-border transition group-hover:translate-x-1 sm:flex"
+        style={{ color: trackColor }}
+      >
+        <ArrowRight size={17} />
+      </span>
     </Link>
   );
 }

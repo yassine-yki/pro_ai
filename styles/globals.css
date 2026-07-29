@@ -2,32 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap");
 
 :root {
-  --bg: #fafaf8;
-  --surface: #f2f0eb;
-  --border: #e2dfd8;
-  --text: #1a1917;
-  --text-secondary: #6b6860;
-  --accent: #1d4ed8;
-  --accent-hover: #1e3a8a;
+  --bg: #f8f8f5;
+  --surface: #ffffff;
+  --surface-soft: #f0f1ec;
+  --border: #dedfd8;
+  --border-strong: #c8cac0;
+  --text: #151714;
+  --text-secondary: #62675f;
+  --accent: #3c52d9;
+  --accent-hover: #293baa;
+  --accent-soft: #e9ebff;
+  --focus: #7786ed;
+  --shadow: 0 18px 60px rgba(29, 35, 27, 0.08);
 }
 
 .dark {
-  --bg: #111110;
-  --surface: #1c1b1a;
-  --border: #2a2926;
-  --text: #e8e6e1;
-  --text-secondary: #9c9890;
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
+  --bg: #10120f;
+  --surface: #171a16;
+  --surface-soft: #20241f;
+  --border: #2d322c;
+  --border-strong: #444b42;
+  --text: #f1f2ed;
+  --text-secondary: #a7aca3;
+  --accent: #95a2ff;
+  --accent-hover: #bac2ff;
+  --accent-soft: #252b55;
+  --focus: #aab4ff;
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.32);
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
@@ -35,139 +45,206 @@ html {
 }
 
 body {
-  font-family: "DM Sans", sans-serif;
-  background-color: var(--bg);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 2%, rgba(124, 58, 237, 0.07), transparent 24rem),
+    radial-gradient(circle at 92% 12%, rgba(5, 150, 105, 0.07), transparent 28rem),
+    var(--bg);
   color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.65;
+}
+
+a,
+button,
+input {
+  outline-color: var(--focus);
+  outline-offset: 3px;
 }
 
 ::selection {
-  background-color: var(--accent);
+  background: var(--accent);
   color: white;
 }
 
-/* ── Utility classes ───────────────────────────────────── */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  border-radius: 0.65rem;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.65rem 1rem;
+  transition: top 0.2s ease;
+}
 
-.container-content {
-  max-width: 720px;
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container-content,
+.container-wide {
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: clamp(1rem, 4vw, 1.5rem);
+  padding-right: clamp(1rem, 4vw, 1.5rem);
+}
+
+.container-content {
+  max-width: 760px;
 }
 
 .container-wide {
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  max-width: 1180px;
 }
 
-/* ── Component classes ─────────────────────────────────── */
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
 
 .card {
-  background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset;
   padding: 1.5rem;
-  transition: border-color 0.2s;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
+
 .card:hover {
-  border-color: var(--text-secondary);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
 
 .tag {
   display: inline-block;
-  font-size: 12px;
-  font-weight: 500;
-  padding: 3px 10px;
-  border-radius: 100px;
-  background-color: var(--surface);
-  color: var(--text-secondary);
   border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
   line-height: 1.4;
+  padding: 0.25rem 0.65rem;
 }
 
 .tag-accent {
-  background-color: transparent;
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--accent-soft);
   color: var(--accent);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: "DM Sans", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 10px 20px;
-  border-radius: 8px;
-  border: none;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  border: 0;
+  border-radius: 12px;
   cursor: pointer;
-  transition: all 0.2s;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 650;
+  padding: 0.65rem 1.15rem;
   text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
 }
 
 .btn-primary {
-  background-color: var(--text);
+  background: var(--text);
   color: var(--bg);
+  box-shadow: 0 8px 24px rgba(20, 23, 20, 0.15);
 }
+
 .btn-primary:hover {
-  opacity: 0.85;
+  background: var(--accent);
+  color: white;
 }
 
 .btn-ghost {
-  background-color: transparent;
-  color: var(--text);
   border: 1px solid var(--border);
-}
-.btn-ghost:hover {
-  background-color: var(--surface);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--text);
 }
 
-/* ── Filter pill (active state) ───────────────────────── */
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+}
 
 .pill {
-  padding: 5px 14px;
-  border-radius: 100px;
-  font-size: 13px;
-  font-family: "DM Sans", sans-serif;
   border: 1px solid var(--border);
+  border-radius: 999px;
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  font-weight: 500;
-  transition: all 0.15s;
-}
-.pill:hover {
-  border-color: var(--text-secondary);
-}
-.pill-active {
-  background-color: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.38rem 0.85rem;
+  transition: all 0.15s ease;
 }
 
-/* ── Math connection box ──────────────────────────────── */
+.pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.pill-active {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
 
 .math-connection {
-  background: linear-gradient(135deg, var(--surface), var(--bg));
-  border: 2px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
   border-left: 4px solid var(--accent);
-  border-radius: 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface));
   padding: 1.5rem;
 }
 
-/* ── Animation ────────────────────────────────────────── */
+.hero-grid {
+  position: relative;
+}
+
+.hero-grid::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+  opacity: 0.55;
+}
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -176,5 +253,19 @@ body {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.4s ease-out;
+  animation: fadeIn 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
