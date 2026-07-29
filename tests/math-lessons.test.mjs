@@ -23,6 +23,8 @@ test("first math lesson contains explanations, examples, interactives, and retri
   for (const requiredElement of [
     "NumberedParagraph",
     "WorkedExample",
+    "InlineMath",
+    "MathSteps",
     "VectorPlayground",
     "DotProductPlayground",
     "MatrixPlayground",
@@ -31,6 +33,20 @@ test("first math lesson contains explanations, examples, interactives, and retri
   ]) {
     assert.match(lesson, new RegExp(requiredElement));
   }
+});
+
+test("lesson equations use KaTeX-backed LaTeX notation", async () => {
+  const [lesson, primitives, packageJson] = await Promise.all([
+    readFile(new URL("app/math/[slug]/page.tsx", root), "utf8"),
+    readFile(new URL("components/math/LessonPrimitives.tsx", root), "utf8"),
+    readFile(new URL("package.json", root), "utf8"),
+  ]);
+
+  assert.match(primitives, /katex\.renderToString/);
+  assert.match(packageJson, /"katex"/);
+  assert.match(lesson, /\\begin\{pmatrix\}/);
+  assert.match(lesson, /\\frac\{/);
+  assert.match(lesson, /\\begin\{aligned\}/);
 });
 
 test("published math lesson is discoverable from the hub, search, and sitemap", async () => {

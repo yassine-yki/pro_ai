@@ -14,7 +14,9 @@ import { KnowledgeCheck } from "@/components/math/KnowledgeCheck";
 import {
   ConceptNote,
   Equation,
+  InlineMath,
   LessonSection,
+  MathSteps,
   NumberedParagraph,
   WorkedExample,
 } from "@/components/math/LessonPrimitives";
@@ -185,38 +187,48 @@ export default function MathLessonPage({
             <NumberedParagraph number={2}>
               In two dimensions, a vector can be drawn as an arrow. Its first
               component tells us how far to move horizontally; its second tells
-              us how far to move vertically. The order matters: (3, 1) and
-              (1, 3) end at different points.
+              us how far to move vertically. The order matters:{" "}
+              <InlineMath math="(3,1)" /> and <InlineMath math="(1,3)" /> end
+              at different points.
             </NumberedParagraph>
 
-            <Equation label="A two-dimensional vector">
-              v = (v₁, v₂)
-            </Equation>
+            <Equation
+              math={String.raw`\mathbf{v} = \begin{pmatrix} v_1 \\ v_2 \end{pmatrix}`}
+              label="A two-dimensional vector"
+            />
 
             <VectorPlayground />
 
             <NumberedParagraph number={3}>
               The length of a vector is its{" "}
               <strong className="text-text-primary">magnitude</strong>, written
-              ‖v‖. In two dimensions, the horizontal and vertical components
+              {" "}
+              <InlineMath math={String.raw`\lVert \mathbf{v} \rVert`} />. In
+              two dimensions, the horizontal and vertical components
               form a right triangle, so Pythagoras gives the formula below.
             </NumberedParagraph>
 
-            <Equation label="Euclidean magnitude">
-              ‖v‖ = √(v₁² + v₂²)
-            </Equation>
+            <Equation
+              math={String.raw`\lVert \mathbf{v} \rVert = \sqrt{v_1^2 + v_2^2}`}
+              label="Euclidean magnitude"
+            />
 
             <WorkedExample number={1} title="Turn features into a vector">
               <p>
                 Suppose an apartment is represented by floor area and number of
                 bedrooms. After scaling both features, one apartment becomes{" "}
-                <strong className="text-text-primary">x = (3, 4)</strong>.
+                <InlineMath
+                  math={String.raw`\mathbf{x} = \begin{pmatrix}3 & 4\end{pmatrix}`}
+                />
+                .
               </p>
               <p>
-                Its magnitude is √(3² + 4²) = √25 ={" "}
-                <strong className="text-text-primary">5</strong>. The direction
-                captures the proportion between its two features; the magnitude
-                captures their combined size.
+                Its magnitude is{" "}
+                <InlineMath
+                  math={String.raw`\sqrt{3^2 + 4^2} = \sqrt{25} = 5`}
+                />
+                . The direction captures the proportion between its two
+                features; the magnitude captures their combined size.
               </p>
             </WorkedExample>
 
@@ -239,28 +251,38 @@ export default function MathLessonPage({
               from the original start to the final point is their sum.
             </NumberedParagraph>
 
-            <Equation label="Component-wise addition">
-              (a, b) + (c, d) = (a + c, b + d)
-            </Equation>
+            <Equation
+              math={String.raw`\begin{pmatrix}a\\b\end{pmatrix} + \begin{pmatrix}c\\d\end{pmatrix} = \begin{pmatrix}a+c\\b+d\end{pmatrix}`}
+              label="Component-wise addition"
+            />
 
             <NumberedParagraph number={5}>
               Multiplying by a scalar stretches a vector. A negative scalar
-              also reverses its direction. Expressions such as 2u − 0.5v are
-              called{" "}
+              also reverses its direction. Expressions such as{" "}
+              <InlineMath
+                math={String.raw`2\mathbf{u}-0.5\mathbf{v}`}
+              />{" "}
+              are called{" "}
               <strong className="text-text-primary">linear combinations</strong>
               : weighted sums of vectors.
             </NumberedParagraph>
 
             <WorkedExample number={2} title="Combine two learned directions">
               <p>
-                Let u = (1, 2) describe one pattern and v = (3, −1) another.
-                Calculate 2u + v one component at a time:
+                Let <InlineMath math={String.raw`\mathbf{u}=(1,2)`} /> describe
+                one pattern and{" "}
+                <InlineMath math={String.raw`\mathbf{v}=(3,-1)`} /> another.
+                Calculate <InlineMath math={String.raw`2\mathbf{u}+\mathbf{v}`} />{" "}
+                one component at a time:
               </p>
-              <div className="space-y-1 rounded-xl bg-bg p-4 font-mono text-sm text-text-primary">
-                <p>2u + v = 2(1, 2) + (3, −1)</p>
-                <p>= (2, 4) + (3, −1)</p>
-                <p>= (5, 3)</p>
-              </div>
+              <MathSteps
+                math={String.raw`\begin{aligned}
+                  2\mathbf{u}+\mathbf{v}
+                  &= 2(1,2) + (3,-1) \\
+                  &= (2,4) + (3,-1) \\
+                  &= (5,3)
+                \end{aligned}`}
+              />
               <p>
                 Neural models repeatedly form linear combinations: each output
                 feature mixes input features using learned weights.
@@ -278,9 +300,10 @@ export default function MathLessonPage({
               results. It accepts two vectors and returns one scalar.
             </NumberedParagraph>
 
-            <Equation label="Algebraic definition">
-              u · v = u₁v₁ + u₂v₂ + ··· + uₙvₙ
-            </Equation>
+            <Equation
+              math={String.raw`\mathbf{u}\cdot\mathbf{v} = \sum_{i=1}^{n}u_i v_i = u_1v_1 + u_2v_2 + \cdots + u_nv_n`}
+              label="Algebraic definition"
+            />
 
             <NumberedParagraph number={7}>
               The same operation has a geometric meaning. It multiplies both
@@ -289,20 +312,28 @@ export default function MathLessonPage({
               zero, and opposing directions give a negative result.
             </NumberedParagraph>
 
-            <Equation label="Geometric definition">
-              u · v = ‖u‖ ‖v‖ cos(θ)
-            </Equation>
+            <Equation
+              math={String.raw`\mathbf{u}\cdot\mathbf{v} = \lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert\cos(\theta)`}
+              label="Geometric definition"
+            />
 
             <DotProductPlayground />
 
             <WorkedExample number={3} title="Compare two embeddings">
               <p>
-                Let a = (1, 2) and b = (2, 1). Their dot product is 1×2 + 2×1
-                = 4. Their magnitudes are both √5.
+                Let <InlineMath math={String.raw`\mathbf{a}=(1,2)`} /> and{" "}
+                <InlineMath math={String.raw`\mathbf{b}=(2,1)`} />. Their dot
+                product is <InlineMath math={String.raw`1(2)+2(1)=4`} />. Their
+                magnitudes are both <InlineMath math={String.raw`\sqrt{5}`} />.
               </p>
-              <div className="rounded-xl bg-bg p-4 font-mono text-sm text-text-primary">
-                cosine similarity = 4 / (√5 × √5) = 4/5 = 0.8
-              </div>
+              <MathSteps
+                math={String.raw`\operatorname{cosine\ similarity}
+                  = \frac{\mathbf{a}\cdot\mathbf{b}}
+                  {\lVert\mathbf{a}\rVert\lVert\mathbf{b}\rVert}
+                  = \frac{4}{\sqrt{5}\sqrt{5}}
+                  = \frac{4}{5}
+                  = 0.8`}
+              />
               <p>
                 A cosine similarity near 1 means the vectors point in similar
                 directions. Embedding systems use this idea to retrieve text,
@@ -330,9 +361,13 @@ export default function MathLessonPage({
               at once.
             </NumberedParagraph>
 
-            <Equation label="A 2 × 2 matrix acting on a vector">
-              [a b; c d] (x, y) = (ax + by, cx + dy)
-            </Equation>
+            <Equation
+              math={String.raw`\begin{pmatrix}a&b\\c&d\end{pmatrix}
+                \begin{pmatrix}x\\y\end{pmatrix}
+                =
+                \begin{pmatrix}ax+by\\cx+dy\end{pmatrix}`}
+              label="A 2 × 2 matrix acting on a vector"
+            />
 
             <NumberedParagraph number={9}>
               There is a useful visual interpretation: the matrix transforms
@@ -345,13 +380,20 @@ export default function MathLessonPage({
 
             <WorkedExample number={4} title="Multiply a matrix by a vector">
               <p>
-                Apply W = [2 1; −1 3] to x = (4, 2). Read one row at a time:
+                Apply{" "}
+                <InlineMath
+                  math={String.raw`W=\begin{pmatrix}2&1\\-1&3\end{pmatrix}`}
+                />{" "}
+                to <InlineMath math={String.raw`\mathbf{x}=(4,2)`} />. Read one
+                row at a time:
               </p>
-              <div className="space-y-1 rounded-xl bg-bg p-4 font-mono text-sm text-text-primary">
-                <p>first output = 2×4 + 1×2 = 10</p>
-                <p>second output = −1×4 + 3×2 = 2</p>
-                <p>Wx = (10, 2)</p>
-              </div>
+              <MathSteps
+                math={String.raw`\begin{aligned}
+                  y_1 &= 2(4) + 1(2) = 10 \\
+                  y_2 &= -1(4) + 3(2) = 2 \\
+                  W\mathbf{x} &= \begin{pmatrix}10\\2\end{pmatrix}
+                \end{aligned}`}
+              />
               <p>
                 The input had two features and the matrix produced two new
                 features. Changing the matrix entries changes the
@@ -366,25 +408,35 @@ export default function MathLessonPage({
             title="A neural layer is a matrix calculation"
           >
             <NumberedParagraph number={10}>
-              A basic neural-network layer computes y = Wx + b. The vector x is
-              the input, W stores learned weights, and b is a bias vector. Each
-              row of W belongs to one output neuron.
+              A basic neural-network layer computes{" "}
+              <InlineMath math={String.raw`\mathbf{y}=W\mathbf{x}+\mathbf{b}`} />.
+              The vector <InlineMath math={String.raw`\mathbf{x}`} /> is the
+              input, <InlineMath math="W" /> stores learned weights, and{" "}
+              <InlineMath math={String.raw`\mathbf{b}`} /> is a bias vector.
+              Each row of <InlineMath math="W" /> belongs to one output neuron.
             </NumberedParagraph>
 
-            <Equation label="The linear part of a neural layer">
-              y = Wx + b
-            </Equation>
+            <Equation
+              math={String.raw`\mathbf{y}=W\mathbf{x}+\mathbf{b}`}
+              label="The linear part of a neural layer"
+            />
 
             <WorkedExample number={5} title="Run one forward pass by hand">
               <p>
-                Take x = (2, 1), W = [0.5 −1; 2 0.25], and b = (0.5, −1).
+                Take <InlineMath math={String.raw`\mathbf{x}=(2,1)`} />,{" "}
+                <InlineMath
+                  math={String.raw`W=\begin{pmatrix}0.5&-1\\2&0.25\end{pmatrix}`}
+                />
+                , and <InlineMath math={String.raw`\mathbf{b}=(0.5,-1)`} />.
                 Compute each neuron independently:
               </p>
-              <div className="space-y-2 rounded-xl bg-bg p-4 font-mono text-sm text-text-primary">
-                <p>y₁ = 0.5×2 + (−1)×1 + 0.5 = 0.5</p>
-                <p>y₂ = 2×2 + 0.25×1 − 1 = 3.25</p>
-                <p>y = (0.5, 3.25)</p>
-              </div>
+              <MathSteps
+                math={String.raw`\begin{aligned}
+                  y_1 &= 0.5(2) + (-1)(1) + 0.5 = 0.5 \\
+                  y_2 &= 2(2) + 0.25(1) - 1 = 3.25 \\
+                  \mathbf{y} &= \begin{pmatrix}0.5\\3.25\end{pmatrix}
+                \end{aligned}`}
+              />
               <p>
                 A nonlinear activation usually follows this step. Without that
                 nonlinearity, stacking many layers would still collapse into a
@@ -409,10 +461,14 @@ export default function MathLessonPage({
               transformation. An{" "}
               <strong className="text-text-primary">eigenvector</strong> is a
               special direction that does not turn. The matrix only scales it
-              by a number λ, called its eigenvalue.
+              by a number <InlineMath math={String.raw`\lambda`} />, called its
+              eigenvalue.
             </NumberedParagraph>
 
-            <Equation label="Eigenvector equation">Av = λv</Equation>
+            <Equation
+              math={String.raw`A\mathbf{v}=\lambda\mathbf{v}`}
+              label="Eigenvector equation"
+            />
 
             <NumberedParagraph number={12}>
               Principal component analysis uses these stable directions to find

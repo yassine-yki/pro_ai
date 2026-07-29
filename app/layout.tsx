@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import "katex/dist/katex.min.css";
 import "@/styles/globals.css";
 
 const siteUrl =

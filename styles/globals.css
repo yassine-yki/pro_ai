@@ -224,6 +224,26 @@ input {
   padding: 1.5rem;
 }
 
+.latex-display .katex-display,
+.latex-steps .katex-display {
+  margin: 0;
+}
+
+.latex-display .katex,
+.latex-steps .katex {
+  color: var(--text);
+  font-size: 1em;
+}
+
+.latex-steps .katex-display {
+  text-align: left;
+}
+
+.latex-inline .katex {
+  color: inherit;
+  font-size: 1.02em;
+}
+
 .hero-grid {
   position: relative;
 }

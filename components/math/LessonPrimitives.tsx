@@ -1,4 +1,32 @@
 import type { ReactNode } from "react";
+import katex from "katex";
+
+function renderLatex(math: string, displayMode: boolean) {
+  return katex.renderToString(math, {
+    displayMode,
+    throwOnError: false,
+    output: "htmlAndMathml",
+    strict: "warn",
+  });
+}
+
+export function InlineMath({ math }: { math: string }) {
+  return (
+    <span
+      className="latex-inline text-text-primary"
+      dangerouslySetInnerHTML={{ __html: renderLatex(math, false) }}
+    />
+  );
+}
+
+export function MathSteps({ math }: { math: string }) {
+  return (
+    <div
+      className="latex-steps overflow-x-auto rounded-xl bg-bg px-4 py-5 text-text-primary"
+      dangerouslySetInnerHTML={{ __html: renderLatex(math, true) }}
+    />
+  );
+}
 
 export function LessonSection({
   id,
@@ -42,17 +70,18 @@ export function NumberedParagraph({
 }
 
 export function Equation({
-  children,
+  math,
   label,
 }: {
-  children: ReactNode;
+  math: string;
   label?: string;
 }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-border bg-surface px-5 py-6 text-center">
-      <div className="whitespace-nowrap font-display text-[clamp(1.4rem,4vw,2rem)] tracking-wide text-text">
-        {children}
-      </div>
+      <div
+        className="latex-display text-[clamp(1.15rem,3vw,1.55rem)] text-text"
+        dangerouslySetInnerHTML={{ __html: renderLatex(math, true) }}
+      />
       {label && (
         <div className="mt-2 text-xs font-semibold uppercase tracking-wider text-text-secondary">
           {label}
