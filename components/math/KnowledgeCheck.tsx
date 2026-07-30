@@ -48,23 +48,27 @@ const linearAlgebraQuestions: KnowledgeQuestion[] = [
 
 export function KnowledgeCheck({
   questions = linearAlgebraQuestions,
+  showHeader = true,
 }: {
   questions?: KnowledgeQuestion[];
+  showHeader?: boolean;
 }) {
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
   return (
     <div className="space-y-5">
-      <div className="mb-8">
-        <div className="eyebrow mb-2">07 · Retrieval practice</div>
-        <h2 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-none">
-          Check what you understood
-        </h2>
-        <p className="mt-4 text-sm leading-relaxed text-text-secondary">
-          Answer from memory. Feedback appears immediately, and you can try
-          again as often as you like.
-        </p>
-      </div>
+      {showHeader && (
+        <div className="mb-8">
+          <div className="eyebrow mb-2">07 · Retrieval practice</div>
+          <h2 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-none">
+            Check what you understood
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-text-secondary">
+            Answer from memory. Feedback appears immediately, and you can try
+            again as often as you like.
+          </p>
+        </div>
+      )}
       {questions.map((question, questionIndex) => {
         const selected = answers[questionIndex];
         const answered = selected !== undefined;

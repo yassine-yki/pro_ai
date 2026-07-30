@@ -11,6 +11,7 @@ import { getAllPapers, getModule, getTrack, getTrackSlugs } from "@/lib/data";
 import type { TrackSlug } from "@/lib/types";
 import { MathConnectionBox } from "@/components/tracks/MathConnectionBox";
 import { StudyChecklist } from "@/components/tracks/StudyChecklist";
+import { WhatIsAIExperience } from "@/components/tracks/beginner/WhatIsAIExperience";
 
 interface Props {
   params: Promise<{ track: string; module: string }>;
@@ -39,6 +40,10 @@ export default async function ModulePage({ params }: Props) {
   const { track: trackSlug, module: moduleId } = await params;
   const result = getModule(trackSlug as TrackSlug, moduleId);
   if (!result) notFound();
+
+  if (trackSlug === "beginner" && moduleId === "M1") {
+    return <WhatIsAIExperience />;
+  }
 
   const { module: lesson, track, index, prev, next } = result;
   const relatedPapers = getAllPapers()
