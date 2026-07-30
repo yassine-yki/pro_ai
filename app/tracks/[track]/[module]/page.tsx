@@ -11,6 +11,8 @@ import { getAllPapers, getModule, getTrack, getTrackSlugs } from "@/lib/data";
 import type { TrackSlug } from "@/lib/types";
 import { MathConnectionBox } from "@/components/tracks/MathConnectionBox";
 import { StudyChecklist } from "@/components/tracks/StudyChecklist";
+import { BeginnerModuleExperience } from "@/components/tracks/beginner/BeginnerModuleExperience";
+import { otherBeginnerLessons } from "@/components/tracks/beginner/OtherBeginnerLessons";
 import { WhatIsAIExperience } from "@/components/tracks/beginner/WhatIsAIExperience";
 
 interface Props {
@@ -43,6 +45,11 @@ export default async function ModulePage({ params }: Props) {
 
   if (trackSlug === "beginner" && moduleId === "M1") {
     return <WhatIsAIExperience />;
+  }
+
+  const beginnerLesson = otherBeginnerLessons[moduleId];
+  if (trackSlug === "beginner" && beginnerLesson) {
+    return <BeginnerModuleExperience lesson={beginnerLesson} />;
   }
 
   const { module: lesson, track, index, prev, next } = result;
