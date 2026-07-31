@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Track } from "@/lib/types";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function TrackCard({ track, step }: { track: Track; step?: number }) {
+  const { locale, t } = useLanguage();
   return (
     <Link
       href={`/tracks/${track.slug}`}
@@ -32,16 +36,16 @@ export function TrackCard({ track, step }: { track: Track; step?: number }) {
         {track.tagline}
       </h3>
       <div className="mb-7 text-[13px] text-text-secondary">
-        {track.modules.length} modules · ~{track.hours} hours ·{" "}
-        {track.prerequisites === "None"
-          ? "No prerequisites"
+        {track.modules.length} {t("modules")} · ~{track.hours} {t("hours")} ·{" "}
+        {track.prerequisites === "None" || track.prerequisites === "Aucun"
+          ? locale === "fr" ? "Aucun prérequis" : "No prerequisites"
           : track.prerequisites}
       </div>
       <span
         className="absolute bottom-6 inline-flex items-center gap-1.5 text-sm font-bold"
         style={{ color: track.color }}
       >
-        Explore track{" "}
+        {locale === "fr" ? "Explorer le parcours" : "Explore track"}{" "}
         <ArrowRight
           size={16}
           className="transition group-hover:translate-x-1"

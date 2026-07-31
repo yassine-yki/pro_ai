@@ -28,6 +28,9 @@ import {
   VectorPlayground,
 } from "@/components/math/VectorPlayground";
 import { getAllMathTopics, getMathTopic } from "@/lib/data";
+import { getServerLocale } from "@/lib/i18n/server";
+
+export const dynamic = "force-dynamic";
 
 const lessonSlug = "linear-algebra";
 
@@ -67,7 +70,8 @@ export default function MathLessonPage({
 }: {
   params: { slug: string };
 }) {
-  const topic = getMathTopic(params.slug);
+  const locale = getServerLocale();
+  const topic = getMathTopic(params.slug, locale);
   if (!topic) notFound();
 
   const expandedLesson = remainingMathLessons[params.slug];

@@ -4,6 +4,9 @@ import { ArrowLeft, Clock3, Flag, Layers3 } from "lucide-react";
 import { getTrack, getTrackSlugs } from "@/lib/data";
 import type { TrackSlug } from "@/lib/types";
 import { ModuleCard } from "@/components/tracks/ModuleCard";
+import { getServerLocale } from "@/lib/i18n/server";
+
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ track: string }>;
@@ -22,13 +25,15 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function TrackPage({ params }: Props) {
   const { track: slug } = await params;
-  const track = getTrack(slug as TrackSlug);
+  const locale = getServerLocale();
+  const fr = locale === "fr";
+  const track = getTrack(slug as TrackSlug, locale);
   if (!track) notFound();
 
   const stats = [
     { icon: Layers3, value: track.modules.length, label: "modules" },
-    { icon: Clock3, value: `~${track.hours}`, label: "hours" },
-    { icon: Flag, value: track.name, label: "level" },
+    { icon: Clock3, value: `~${track.hours}`, label: fr ? "heures" : "hours" },
+    { icon: Flag, value: track.name, label: fr ? "niveau" : "level" },
   ];
 
   return (
@@ -38,7 +43,7 @@ export default async function TrackPage({ params }: Props) {
           href="/tracks"
           className="mb-7 inline-flex items-center gap-1.5 text-sm font-semibold text-text-secondary no-underline hover:text-text"
         >
-          <ArrowLeft size={16} /> All Tracks
+          <ArrowLeft size={16} /> {fr ? "Tous les parcours" : "All Tracks"}
         </Link>
 
         <div
@@ -50,15 +55,15 @@ export default async function TrackPage({ params }: Props) {
               className="mb-3 text-xs font-bold uppercase tracking-[0.14em]"
               style={{ color: track.color }}
             >
-              {track.name} Track
+              {fr ? `Parcours ${track.name.toLowerCase()}` : `${track.name} Track`}
             </div>
             <h1 className="mb-4 max-w-[720px] font-display text-[clamp(2.8rem,6vw,4.8rem)] leading-[0.95]">
               {track.tagline}
             </h1>
             <p className="max-w-[650px] text-base leading-relaxed text-text-secondary">
-              Follow the modules in sequence, check off concepts as you understand
-              them, and use each paper and math connection when it appears—not
-              months before.
+              {fr
+                ? "Suivez les modules dans l’ordre, validez chaque notion lorsque vous pouvez l’expliquer et consultez les articles ou rappels mathématiques au moment où ils deviennent utiles."
+                : "Follow the modules in sequence, check off concepts as you understand them, and use each paper and math connection when it appears—not months before."}
             </p>
           </div>
           <div className="grid min-w-[280px] grid-cols-3 gap-2 self-end">
@@ -78,9 +83,9 @@ export default async function TrackPage({ params }: Props) {
         </div>
 
         <div className="mb-5">
-          <div className="eyebrow">Course roadmap</div>
+          <div className="eyebrow">{fr ? "Plan du parcours" : "Course roadmap"}</div>
           <p className="mt-1 text-sm text-text-secondary">
-            Prerequisites: {track.prerequisites}
+            {fr ? "Prérequis" : "Prerequisites"}: {track.prerequisites}
           </p>
         </div>
         <div className="flex flex-col gap-4">

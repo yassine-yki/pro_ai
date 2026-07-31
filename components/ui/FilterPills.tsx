@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+
 interface FilterPillsProps {
   options: string[];
   selected: string;
@@ -8,6 +10,18 @@ interface FilterPillsProps {
 }
 
 export function FilterPills({ options, selected, onChange, accentColor }: FilterPillsProps) {
+  const { locale } = useLanguage();
+  const labels: Record<string, string> = locale === "fr" ? {
+    All: "Tous",
+    "Beginner-friendly": "Accessible aux débutants",
+    Intermediate: "Intermédiaire",
+    Advanced: "Avancé",
+    Foundational: "Fondamental",
+    Architecture: "Architecture",
+    Training: "Entraînement",
+    Evaluation: "Évaluation",
+    Alignment: "Alignement",
+  } : {};
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((option) => (
@@ -21,7 +35,7 @@ export function FilterPills({ options, selected, onChange, accentColor }: Filter
               : undefined
           }
         >
-          {option}
+          {labels[option] ?? option}
         </button>
       ))}
     </div>

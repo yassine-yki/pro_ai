@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Clock, LockKeyhole } from "lucide-react";
 import type { Module } from "@/lib/types";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 interface ModuleCardProps {
   module: Module;
@@ -15,6 +18,8 @@ export function ModuleCard({
   trackColor,
   index,
 }: ModuleCardProps) {
+  const { locale } = useLanguage();
+
   return (
     <Link
       href={`/tracks/${trackSlug}/${module.id}`}
@@ -40,7 +45,9 @@ export function ModuleCard({
           {module.requires && (
             <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
               <LockKeyhole size={12} />{" "}
-              {module.requires === "all" ? "Previous modules" : module.requires}
+              {module.requires === "all"
+                ? locale === "fr" ? "Modules précédents" : "Previous modules"
+                : module.requires}
             </span>
           )}
         </div>
@@ -49,7 +56,7 @@ export function ModuleCard({
           {module.description}
         </p>
         <div className="mt-3 text-xs font-semibold text-text-secondary">
-          {module.topics.length} concepts · {module.topics.slice(0, 3).join(" · ")}
+          {module.topics.length} {locale === "fr" ? "notions" : "concepts"} · {module.topics.slice(0, 3).join(" · ")}
         </div>
       </div>
       <span

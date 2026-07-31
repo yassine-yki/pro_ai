@@ -2,9 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function LogoutButton() {
   const router = useRouter();
+  const { locale } = useLanguage();
 
   async function handleLogout() {
     const supabase = createClient();
@@ -15,7 +17,7 @@ export function LogoutButton() {
 
   return (
     <button onClick={handleLogout} className="btn btn-ghost">
-      Sign out
+      {locale === "fr" ? "Se déconnecter" : "Sign out"}
     </button>
   );
 }

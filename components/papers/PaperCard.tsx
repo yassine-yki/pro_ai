@@ -1,12 +1,32 @@
+"use client";
+
 import Link from "next/link";
 import type { Paper } from "@/lib/types";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+
+function localLabel(value: string, fr: boolean) {
+  if (!fr) return value;
+  return ({
+    Foundational: "Fondamental",
+    Architecture: "Architecture",
+    Training: "Entraînement",
+    Evaluation: "Évaluation",
+    Alignment: "Alignement",
+    Interpretability: "Interprétabilité",
+    "Beginner-friendly": "Accessible aux débutants",
+    Intermediate: "Intermédiaire",
+    Advanced: "Avancé",
+  } as Record<string, string>)[value] ?? value;
+}
 
 export function PaperCard({ paper }: { paper: Paper }) {
+  const { locale } = useLanguage();
+  const fr = locale === "fr";
   return (
     <Link href={`/library/${paper.slug}`} className="card block no-underline">
       <div className="mb-2 flex flex-wrap gap-2">
-        <span className="tag tag-accent">{paper.category}</span>
-        <span className="tag">{paper.difficulty}</span>
+        <span className="tag tag-accent">{localLabel(paper.category, fr)}</span>
+        <span className="tag">{localLabel(paper.difficulty, fr)}</span>
       </div>
       <h3 className="mb-1 text-base font-semibold leading-snug text-text">
         {paper.title}

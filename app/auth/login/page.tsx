@@ -4,8 +4,11 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 function LoginForm() {
+  const { locale } = useLanguage();
+  const fr = locale === "fr";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -34,9 +37,9 @@ function LoginForm() {
   return (
     <section className="flex min-h-[70vh] items-center justify-center py-20">
       <div className="w-full max-w-[400px] px-6">
-        <h1 className="mb-2 text-center font-display text-3xl">Sign in</h1>
+        <h1 className="mb-2 text-center font-display text-3xl">{fr ? "Se connecter" : "Sign in"}</h1>
         <p className="mb-8 text-center text-sm text-text-secondary">
-          Sign in to track your progress and bookmark papers.
+          {fr ? "Connectez-vous pour suivre votre progression et enregistrer des articles." : "Sign in to track your progress and bookmark papers."}
         </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -57,7 +60,7 @@ function LoginForm() {
 
           <div>
             <label htmlFor="password" className="mb-1 block text-sm font-medium">
-              Password
+              {fr ? "Mot de passe" : "Password"}
             </label>
             <input
               id="password"
@@ -77,14 +80,14 @@ function LoginForm() {
           )}
 
           <button type="submit" disabled={loading} className="btn btn-primary w-full justify-center">
-            {loading ? "Signing in…" : "Sign in"}
+            {loading ? fr ? "Connexion…" : "Signing in…" : fr ? "Se connecter" : "Sign in"}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-text-secondary">
-          Don&apos;t have an account?{" "}
+          {fr ? "Vous n’avez pas de compte ?" : "Don't have an account?"}{" "}
           <Link href="/auth/signup" className="font-medium text-accent">
-            Sign up
+            {fr ? "Créer un compte" : "Sign up"}
           </Link>
         </p>
       </div>
@@ -93,11 +96,12 @@ function LoginForm() {
 }
 
 export default function LoginPage() {
+  const { locale } = useLanguage();
   return (
     <Suspense
       fallback={
         <section className="flex min-h-[70vh] items-center justify-center py-20">
-          <div className="text-sm text-text-secondary">Preparing sign in…</div>
+          <div className="text-sm text-text-secondary">{locale === "fr" ? "Préparation de la connexion…" : "Preparing sign in…"}</div>
         </section>
       }
     >

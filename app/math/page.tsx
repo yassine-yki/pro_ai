@@ -2,6 +2,9 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, ExternalLink, Sparkles } from "lucide-react";
 
 import { getAllMathTopics } from "@/lib/data";
+import { getServerLocale } from "@/lib/i18n/server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Math Foundations — AI Atlas",
@@ -10,7 +13,9 @@ export const metadata = {
 };
 
 export default function MathPage() {
-  const topics = getAllMathTopics();
+  const locale = getServerLocale();
+  const fr = locale === "fr";
+  const topics = getAllMathTopics(locale);
 
   return (
     <main>
@@ -18,38 +23,38 @@ export default function MathPage() {
         <div className="container-wide">
           <div className="eyebrow mb-5 flex items-center gap-2">
             <Sparkles size={14} />
-            Learn by seeing and doing
+            {fr ? "Apprendre en observant et en expérimentant" : "Learn by seeing and doing"}
           </div>
           <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-end">
             <div>
               <h1 className="max-w-[800px] font-display text-[clamp(3.6rem,9vw,7rem)] leading-[0.88] tracking-[-0.035em]">
-                Math for people
+                {fr ? "Les mathématiques pour celles et ceux" : "Math for people"}
                 <br />
-                building AI.
+                {fr ? "qui construisent l’IA." : "building AI."}
               </h1>
               <p className="mt-7 max-w-[620px] text-lg leading-relaxed text-text-secondary">
-                Start with intuition, make the idea move, then work through the
-                symbols. Every lesson connects the mathematics to something a
-                real model computes.
+                {fr
+                  ? "Partez de l’intuition, manipulez la notion, puis introduisez les symboles. Chaque leçon relie les mathématiques à un calcul réellement effectué par un modèle."
+                  : "Start with intuition, make the idea move, then work through the symbols. Every lesson connects the mathematics to something a real model computes."}
               </p>
             </div>
             <div className="grid grid-cols-3 gap-2 rounded-[22px] border border-border bg-surface/80 p-4 text-center backdrop-blur">
               <div>
                 <div className="font-display text-3xl">6</div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">
-                  Topics
+                  {fr ? "Notions" : "Topics"}
                 </div>
               </div>
               <div className="border-x border-border">
                 <div className="font-display text-3xl">8</div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">
-                  Interactives
+                  {fr ? "Activités" : "Interactives"}
                 </div>
               </div>
               <div>
                 <div className="font-display text-3xl">0</div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">
-                  Prereqs
+                  {fr ? "Prérequis" : "Prereqs"}
                 </div>
               </div>
             </div>
@@ -61,14 +66,15 @@ export default function MathPage() {
         <div className="container-wide">
           <div className="mb-9 flex items-end justify-between gap-6">
             <div>
-              <div className="eyebrow mb-2">Curriculum</div>
+              <div className="eyebrow mb-2">{fr ? "Programme" : "Curriculum"}</div>
               <h2 className="font-display text-4xl sm:text-5xl">
-                Choose a starting point
+                {fr ? "Choisissez votre point de départ" : "Choose a starting point"}
               </h2>
             </div>
             <p className="hidden max-w-[330px] text-sm leading-relaxed text-text-secondary md:block">
-              Six complete lessons connect mathematical intuition to the
-              calculations used by modern AI systems.
+              {fr
+                ? "Six leçons complètes relient l’intuition mathématique aux calculs employés par les systèmes d’IA modernes."
+                : "Six complete lessons connect mathematical intuition to the calculations used by modern AI systems."}
             </p>
           </div>
 
@@ -92,7 +98,7 @@ export default function MathPage() {
                       <h3 className="font-display text-3xl">{topic.title}</h3>
                     </div>
                     <span className={`tag ${featured ? "tag-accent" : ""}`}>
-                      Full lesson
+                      {fr ? "Leçon complète" : "Full lesson"}
                     </span>
                   </div>
 
@@ -102,7 +108,7 @@ export default function MathPage() {
 
                   <div className="mb-3 rounded-lg border border-border border-l-[3px] border-l-accent bg-bg p-3">
                     <div className="mb-1 text-xs font-semibold text-accent">
-                      AI Connection
+                      {fr ? "Lien avec l’IA" : "AI Connection"}
                     </div>
                     <p className="text-[13px] italic leading-snug text-text-secondary">
                       {topic.connection}
@@ -111,7 +117,7 @@ export default function MathPage() {
 
                   <div className="mb-3">
                     <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                      Topics covered
+                      {fr ? "Notions abordées" : "Topics covered"}
                     </div>
                     <ul className="ml-4 list-disc text-sm text-text-secondary">
                       {topic.subtopics.map((subtopic) => (
@@ -122,7 +128,7 @@ export default function MathPage() {
 
                   <div className="border-t border-border pt-3">
                     <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                      Go deeper
+                      {fr ? "Pour aller plus loin" : "Go deeper"}
                     </div>
                     <div className="flex flex-col gap-1">
                       {topic.goDeeper.map((resource) => (
@@ -140,8 +146,8 @@ export default function MathPage() {
                   </div>
 
                   <div className="mt-3 text-xs text-text-secondary">
-                    Used in: {topic.tracks.join(", ")} track
-                    {topic.tracks.length > 1 ? "s" : ""}
+                    {fr ? "Mobilisé dans les parcours" : "Used in"}: {topic.tracks.join(", ")}
+                    {!fr && <> track{topic.tracks.length > 1 ? "s" : ""}</>}
                   </div>
 
                   <Link
@@ -149,7 +155,7 @@ export default function MathPage() {
                     className="btn btn-primary mt-6 w-full sm:w-auto"
                   >
                     <BookOpen size={16} />
-                    Start visual lesson
+                    {fr ? "Commencer la leçon visuelle" : "Start visual lesson"}
                     <ArrowRight size={16} />
                   </Link>
                 </article>

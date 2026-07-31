@@ -2,8 +2,11 @@
 
 import { useState, useMemo } from "react";
 import { getAllGlossaryTerms } from "@/lib/data";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export default function GlossaryPage() {
+  const { locale, t } = useLanguage();
+  const fr = locale === "fr";
   const allTerms = getAllGlossaryTerms();
   const [search, setSearch] = useState("");
 
@@ -28,16 +31,15 @@ export default function GlossaryPage() {
   return (
     <section className="py-20">
       <div className="container-content">
-        <h1 className="mb-3 font-display text-[40px]">Glossary</h1>
+        <h1 className="mb-3 font-display text-[40px]">{t("glossary")}</h1>
         <p className="mb-8 text-base leading-relaxed text-text-secondary">
-          Every AI term defined in plain English with an everyday analogy. {allTerms.length} terms
-          and growing.
+          {fr ? `Chaque terme d’IA est défini avec précision, puis éclairé par une analogie concrète. ${allTerms.length} termes sont actuellement disponibles.` : `Every AI term defined in plain English with an everyday analogy. ${allTerms.length} terms and growing.`}
         </p>
 
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search terms…"
+          placeholder={fr ? "Rechercher un terme…" : "Search terms…"}
           className="mb-6 w-full rounded-xl border border-border bg-surface px-4 py-3 font-body text-sm text-text outline-none placeholder:text-text-secondary focus:border-accent"
         />
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export interface KnowledgeQuestion {
   prompt: string;
@@ -54,18 +55,21 @@ export function KnowledgeCheck({
   showHeader?: boolean;
 }) {
   const [answers, setAnswers] = useState<Record<number, number>>({});
+  const { locale } = useLanguage();
+  const fr = locale === "fr";
 
   return (
     <div className="space-y-5">
       {showHeader && (
         <div className="mb-8">
-          <div className="eyebrow mb-2">07 · Retrieval practice</div>
+          <div className="eyebrow mb-2">07 · {fr ? "Rappel actif" : "Retrieval practice"}</div>
           <h2 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-none">
-            Check what you understood
+            {fr ? "Vérifiez ce que vous avez compris" : "Check what you understood"}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-text-secondary">
-            Answer from memory. Feedback appears immediately, and you can try
-            again as often as you like.
+            {fr
+              ? "Répondez de mémoire. Le feedback apparaît immédiatement et vous pouvez recommencer autant de fois que nécessaire."
+              : "Answer from memory. Feedback appears immediately, and you can try again as often as you like."}
           </p>
         </div>
       )}
@@ -123,7 +127,7 @@ export function KnowledgeCheck({
                   <XCircle size={18} className="mt-0.5 shrink-0" />
                 )}
                 <span>
-                  <strong>{correct ? "Exactly." : "Not quite."}</strong>{" "}
+                  <strong>{correct ? fr ? "Exact." : "Exactly." : fr ? "Pas tout à fait." : "Not quite."}</strong>{" "}
                   {question.explanation}
                 </span>
               </div>
@@ -138,7 +142,7 @@ export function KnowledgeCheck({
           onClick={() => setAnswers({})}
           className="btn btn-ghost"
         >
-          <RotateCcw size={15} /> Reset check
+          <RotateCcw size={15} /> {fr ? "Réinitialiser" : "Reset check"}
         </button>
       )}
     </div>

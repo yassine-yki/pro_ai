@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Check } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 interface StudyChecklistProps {
   storageKey: string;
@@ -14,13 +15,17 @@ export function StudyChecklist({
   topics,
   color,
 }: StudyChecklistProps) {
-  const [completed, setCompleted] = useState<string[]>([]);
+  const [completed, setCompleted] = useState<number[]>([]);
+  const { locale } = useLanguage();
   const key = `ai-atlas:study:${storageKey}`;
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem(key);
-      if (stored) setCompleted(JSON.parse(stored) as string[]);
+      if (stored) {
+        const parsed = JSON.parse(stored) as unknown[];
+        setCompleted(parsed.filter((item): item is number => typeof item === "number"));
+      }
     } catch {
       localStorage.removeItem(key);
     }
@@ -31,11 +36,11 @@ export function StudyChecklist({
     [completed.length, topics.length]
   );
 
-  function toggle(topic: string) {
+  function toggle(index: number) {
     setCompleted((current) => {
-      const next = current.includes(topic)
-        ? current.filter((item) => item !== topic)
-        : [...current, topic];
+      const next = current.includes(index)
+        ? current.filter((item) => item !== index)
+        : [...current, index];
       localStorage.setItem(key, JSON.stringify(next));
       return next;
     });
@@ -45,9 +50,9 @@ export function StudyChecklist({
     <aside className="rounded-[20px] border border-border bg-surface p-5">
       <div className="mb-4 flex items-end justify-between">
         <div>
-          <div className="eyebrow">Study checklist</div>
+          <div className="eyebrow">{locale === "fr" ? "Liste de révision" : "Study checklist"}</div>
           <p className="mt-1 text-xs text-text-secondary">
-            Saved on this device
+            {locale === "fr" ? "Enregistrée sur cet appareil" : "Saved on this device"}
           </p>
         </div>
         <span className="text-sm font-bold" style={{ color }}>
@@ -61,8 +66,8 @@ export function StudyChecklist({
         />
       </div>
       <div className="space-y-2">
-        {topics.map((topic) => {
-          const checked = completed.includes(topic);
+        {topics.map((topic, index) => {
+          const checked = completed.includes(index);
           return (
             <label
               key={topic}
@@ -71,7 +76,7 @@ export function StudyChecklist({
               <input
                 type="checkbox"
                 checked={checked}
-                onChange={() => toggle(topic)}
+                onChange={() => toggle(index)}
                 className="sr-only"
               />
               <span

@@ -16,6 +16,13 @@ import resourcesData from "@/data/resources.json";
 import glossaryData from "@/data/glossary.json";
 import mathData from "@/data/math.json";
 import guidesData from "@/data/guides.json";
+import { defaultLocale, type Locale } from "@/lib/i18n/config";
+import {
+  localizeMathTopic,
+  localizeGuide,
+  localizePaper,
+  localizeTrack,
+} from "@/lib/i18n/content-fr";
 
 // ── Tracks ────────────────────────────────────────────
 
@@ -25,20 +32,29 @@ const tracks: Record<TrackSlug, Track> = {
   advanced: advancedData as Track,
 };
 
-export function getAllTracks(): Track[] {
-  return Object.values(tracks);
+export function getAllTracks(locale: Locale = defaultLocale): Track[] {
+  return Object.values(tracks).map((track) => localizeTrack(track, locale));
 }
 
-export function getTrack(slug: TrackSlug): Track | undefined {
-  return tracks[slug];
+export function getTrack(
+  slug: TrackSlug,
+  locale: Locale = defaultLocale
+): Track | undefined {
+  const track = tracks[slug];
+  return track ? localizeTrack(track, locale) : undefined;
 }
 
 export function getTrackSlugs(): TrackSlug[] {
   return ["beginner", "intermediate", "advanced"];
 }
 
-export function getModule(trackSlug: TrackSlug, moduleId: string) {
-  const track = tracks[trackSlug];
+export function getModule(
+  trackSlug: TrackSlug,
+  moduleId: string,
+  locale: Locale = defaultLocale
+) {
+  const sourceTrack = tracks[trackSlug];
+  const track = sourceTrack ? localizeTrack(sourceTrack, locale) : undefined;
   if (!track) return undefined;
   const mod = track.modules.find((m) => m.id === moduleId);
   if (!mod) return undefined;
@@ -54,12 +70,13 @@ export function getModule(trackSlug: TrackSlug, moduleId: string) {
 
 // ── Papers ────────────────────────────────────────────
 
-export function getAllPapers(): Paper[] {
-  return papersData as Paper[];
+export function getAllPapers(locale: Locale = defaultLocale): Paper[] {
+  return (papersData as Paper[]).map((paper) => localizePaper(paper, locale));
 }
 
-export function getPaper(slug: string): Paper | undefined {
-  return (papersData as Paper[]).find((p) => p.slug === slug);
+export function getPaper(slug: string, locale: Locale = defaultLocale): Paper | undefined {
+  const paper = (papersData as Paper[]).find((item) => item.slug === slug);
+  return paper ? localizePaper(paper, locale) : undefined;
 }
 
 export function getPaperCategories(): string[] {
@@ -67,11 +84,12 @@ export function getPaperCategories(): string[] {
   return ["All", ...Array.from(cats)];
 }
 
-export function getRelatedPapers(slug: string, limit = 3): Paper[] {
-  const paper = getPaper(slug);
+export function getRelatedPapers(slug: string, limit = 3, locale: Locale = defaultLocale): Paper[] {
+  const paper = getPaper(slug, locale);
   if (!paper) return [];
   return (papersData as Paper[])
     .filter((p) => p.slug !== slug && p.category === paper.category)
+    .map((item) => localizePaper(item, locale))
     .slice(0, limit);
 }
 
@@ -96,16 +114,22 @@ export function getAllGlossaryTerms(): GlossaryTerm[] {
 
 // ── Math ──────────────────────────────────────────────
 
-export function getAllMathTopics(): MathTopic[] {
-  return mathData as MathTopic[];
+export function getAllMathTopics(locale: Locale = defaultLocale): MathTopic[] {
+  return (mathData as MathTopic[]).map((topic) =>
+    localizeMathTopic(topic, locale)
+  );
 }
 
-export function getMathTopic(slug: string): MathTopic | undefined {
-  return (mathData as MathTopic[]).find((m) => m.slug === slug);
+export function getMathTopic(
+  slug: string,
+  locale: Locale = defaultLocale
+): MathTopic | undefined {
+  const topic = (mathData as MathTopic[]).find((item) => item.slug === slug);
+  return topic ? localizeMathTopic(topic, locale) : undefined;
 }
 
 // ── Guides ────────────────────────────────────────────
 
-export function getAllGuides(): Guide[] {
-  return guidesData as Guide[];
+export function getAllGuides(locale: Locale = defaultLocale): Guide[] {
+  return (guidesData as Guide[]).map((guide) => localizeGuide(guide, locale));
 }

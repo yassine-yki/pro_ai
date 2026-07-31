@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { getServerLocale } from "@/lib/i18n/server";
+import { formatMessage } from "@/lib/i18n/messages";
 import "katex/dist/katex.min.css";
 import "@/styles/globals.css";
 
@@ -45,8 +48,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const locale = getServerLocale();
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -62,14 +67,16 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body">
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
-        <Navbar />
-        <main id="main-content" className="animate-fade-in">
-          {children}
-        </main>
-        <Footer />
+        <LanguageProvider initialLocale={locale}>
+          <a href="#main-content" className="skip-link">
+            {formatMessage(locale, "skipToContent")}
+          </a>
+          <Navbar />
+          <main id="main-content" className="animate-fade-in">
+            {children}
+          </main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

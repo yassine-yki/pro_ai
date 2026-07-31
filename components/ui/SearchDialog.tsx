@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import Fuse from "fuse.js";
 
 import { getAllPapers, getAllGlossaryTerms, getAllMathTopics, getAllResources, getAllTracks } from "@/lib/data";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Locale } from "@/lib/i18n/config";
 
 interface SearchItem {
   type: string;
@@ -13,11 +15,12 @@ interface SearchItem {
   href: string;
 }
 
-function buildSearchIndex(): SearchItem[] {
+function buildSearchIndex(locale: Locale): SearchItem[] {
   const items: SearchItem[] = [];
+  const fr = locale === "fr";
 
-  getAllTracks().forEach((t) => {
-    items.push({ type: "Track", label: `${t.name} Track — ${t.tagline}`, href: `/tracks/${t.slug}` });
+  getAllTracks(locale).forEach((t) => {
+    items.push({ type: fr ? "Parcours" : "Track", label: fr ? `Parcours ${t.name.toLowerCase()} — ${t.tagline}` : `${t.name} Track — ${t.tagline}`, href: `/tracks/${t.slug}` });
     t.modules.forEach((m) => {
       items.push({
         type: "Module",
@@ -27,15 +30,15 @@ function buildSearchIndex(): SearchItem[] {
     });
   });
 
-  getAllPapers().forEach((p) => {
-    items.push({ type: "Paper", label: `${p.title} (${p.authors}, ${p.year})`, href: `/library/${p.slug}` });
+  getAllPapers(locale).forEach((p) => {
+    items.push({ type: fr ? "Article" : "Paper", label: `${p.title} (${p.authors}, ${p.year})`, href: `/library/${p.slug}` });
   });
 
   getAllGlossaryTerms().forEach((g) => {
-    items.push({ type: "Term", label: `${g.term} — ${g.definition.slice(0, 80)}…`, href: `/glossary#${g.term.toLowerCase().replace(/\s+/g, "-")}` });
+    items.push({ type: fr ? "Terme" : "Term", label: `${g.term} — ${g.definition.slice(0, 80)}…`, href: `/glossary#${g.term.toLowerCase().replace(/\s+/g, "-")}` });
   });
 
-  getAllMathTopics().forEach((m) => {
+  getAllMathTopics(locale).forEach((m) => {
     items.push({
       type: "Math",
       label: m.title,
@@ -44,7 +47,7 @@ function buildSearchIndex(): SearchItem[] {
   });
 
   getAllResources().forEach((r) => {
-    items.push({ type: "Resource", label: r.name, href: `/resources` });
+    items.push({ type: fr ? "Ressource" : "Resource", label: r.name, href: `/resources` });
   });
 
   return items;
@@ -55,8 +58,9 @@ export function SearchDialog() {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const { locale, t } = useLanguage();
 
-  const items = useMemo(() => buildSearchIndex(), []);
+  const items = useMemo(() => buildSearchIndex(locale), [locale]);
   const fuse = useMemo(() => new Fuse(items, { keys: ["label"], threshold: 0.35 }), [items]);
 
   const results = query.length > 0 ? fuse.search(query).slice(0, 8).map((r) => r.item) : [];
@@ -97,7 +101,7 @@ export function SearchDialog() {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search modules, papers, terms…"
+            placeholder={t("searchPlaceholder")}
             className="flex-1 bg-transparent py-4 font-body text-base text-text outline-none placeholder:text-text-secondary"
           />
           <button onClick={() => setOpen(false)} className="text-text-secondary">
@@ -122,11 +126,11 @@ export function SearchDialog() {
             </button>
           ))}
           {query && results.length === 0 && (
-            <div className="py-8 text-center text-sm text-text-secondary">No results found</div>
+            <div className="py-8 text-center text-sm text-text-secondary">{t("noResults")}</div>
           )}
           {!query && (
             <div className="py-8 text-center text-sm text-text-secondary">
-              Start typing to search across all content
+              {t("searchHint")}
             </div>
           )}
         </div>
@@ -136,6 +140,7 @@ export function SearchDialog() {
 }
 
 export function SearchButton() {
+  const { t } = useLanguage();
   // This component just renders the trigger button.
   // The dialog is rendered at layout level via SearchDialog.
   return (
@@ -147,7 +152,7 @@ export function SearchButton() {
       className="flex items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-sm text-text-secondary transition hover:bg-surface"
     >
       <Search size={16} />
-      <span className="hidden sm:inline">Search</span>
+      <span className="hidden sm:inline">{t("search")}</span>
       <kbd className="hidden rounded bg-surface px-1.5 py-0.5 text-[11px] sm:inline">⌘K</kbd>
     </button>
   );

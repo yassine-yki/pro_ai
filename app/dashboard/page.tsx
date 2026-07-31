@@ -10,10 +10,13 @@ import type {
   ResourceBookmark,
   UserProgress,
 } from "@/lib/types";
+import { getServerLocale } from "@/lib/i18n/server";
 
 export const metadata = { title: "Dashboard — AI Atlas" };
 
 export default async function DashboardPage() {
+  const locale = getServerLocale();
+  const fr = locale === "fr";
   const supabase = await createClient();
   const {
     data: { user },
@@ -38,7 +41,7 @@ export default async function DashboardPage() {
     // Keep the dashboard useful while a new Supabase project is being set up.
   }
 
-  const tracks = getAllTracks();
+  const tracks = getAllTracks(locale);
   const allResources = getAllResources();
   const bookmarkedResources = resourceBookmarks
     .map((bookmark) =>
@@ -61,7 +64,7 @@ export default async function DashboardPage() {
 
   // Resolve bookmarked papers
   const bookmarkedPapers = paperBookmarks
-    .map((b) => getPaper(b.paper_slug))
+    .map((b) => getPaper(b.paper_slug, locale))
     .filter(Boolean);
 
   // Recent activity (last 10 items)
@@ -74,7 +77,7 @@ export default async function DashboardPage() {
       <div className="container-wide">
         <div className="mb-10 flex items-center justify-between">
           <div>
-            <h1 className="mb-1 font-display text-[36px]">Dashboard</h1>
+            <h1 className="mb-1 font-display text-[36px]">{fr ? "Tableau de bord" : "Dashboard"}</h1>
             <p className="text-sm text-text-secondary">{user.email}</p>
           </div>
           <LogoutButton />
@@ -82,7 +85,7 @@ export default async function DashboardPage() {
 
         {/* Progress overview */}
         <div className="mb-10">
-          <h2 className="mb-4 text-lg font-semibold">Progress</h2>
+          <h2 className="mb-4 text-lg font-semibold">{fr ? "Progression" : "Progress"}</h2>
           <div className="flex flex-col gap-4">
             {trackProgress.map(({ track, completed }) => (
               <ProgressBar
@@ -90,7 +93,7 @@ export default async function DashboardPage() {
                 completed={completed}
                 total={track.modules.length}
                 color={track.color}
-                label={`${track.name} Track`}
+                label={fr ? `Parcours ${track.name.toLowerCase()}` : `${track.name} Track`}
               />
             ))}
           </div>
@@ -99,7 +102,7 @@ export default async function DashboardPage() {
         {/* Continue where you left off */}
         {lastAccessed && (
           <div className="mb-10">
-            <h2 className="mb-4 text-lg font-semibold">Continue where you left off</h2>
+            <h2 className="mb-4 text-lg font-semibold">{fr ? "Reprendre votre apprentissage" : "Continue where you left off"}</h2>
             <Link
               href={`/tracks/${lastAccessed.track}/${lastAccessed.module_id}`}
               className="card block no-underline"
@@ -113,7 +116,7 @@ export default async function DashboardPage() {
                 {lastAccessed.track} · {lastAccessed.module_id}
               </div>
               <div className="mt-1 text-base font-semibold text-text">
-                Continue module →
+                {fr ? "Reprendre le module" : "Continue module"} →
               </div>
             </Link>
           </div>
@@ -123,15 +126,15 @@ export default async function DashboardPage() {
           {/* Bookmarked papers */}
           <div>
             <h2 className="mb-4 text-lg font-semibold">
-              Bookmarked Papers ({bookmarkedPapers.length})
+              {fr ? "Articles enregistrés" : "Bookmarked Papers"} ({bookmarkedPapers.length})
             </h2>
             {bookmarkedPapers.length === 0 ? (
               <p className="text-sm text-text-secondary">
-                No bookmarked papers yet. Browse the{" "}
+                {fr ? "Aucun article enregistré. Parcourez la" : "No bookmarked papers yet. Browse the"}{" "}
                 <Link href="/library" className="text-accent">
-                  paper library
+                  {fr ? "bibliothèque d’articles" : "paper library"}
                 </Link>{" "}
-                to save some.
+                {fr ? "pour constituer votre sélection." : "to save some."}
               </p>
             ) : (
               <div className="flex flex-col gap-2">
@@ -155,14 +158,14 @@ export default async function DashboardPage() {
 
           {/* Recent activity */}
           <div>
-            <h2 className="mb-4 text-lg font-semibold">Recent Activity</h2>
+            <h2 className="mb-4 text-lg font-semibold">{fr ? "Activité récente" : "Recent Activity"}</h2>
             {recentActivity.length === 0 ? (
               <p className="text-sm text-text-secondary">
-                No activity yet. Start a{" "}
+                {fr ? "Aucune activité pour le moment. Commencez un" : "No activity yet. Start a"}{" "}
                 <Link href="/tracks" className="text-accent">
-                  learning track
+                  {fr ? "parcours d’apprentissage" : "learning track"}
                 </Link>{" "}
-                to begin.
+                {fr ? "pour débuter." : "to begin."}
               </p>
             ) : (
               <div className="flex flex-col gap-2">
@@ -178,8 +181,8 @@ export default async function DashboardPage() {
                         {item.track} · {item.module_id}
                       </div>
                       <div className="text-xs text-text-secondary">
-                        {item.status === "complete" ? "Completed" : "In progress"} ·{" "}
-                        {new Date(item.updated_at).toLocaleDateString()}
+                        {item.status === "complete" ? fr ? "Terminé" : "Completed" : fr ? "En cours" : "In progress"} ·{" "}
+                        {new Date(item.updated_at).toLocaleDateString(fr ? "fr-FR" : "en-US")}
                       </div>
                     </div>
                   </div>
@@ -191,15 +194,15 @@ export default async function DashboardPage() {
           {/* Bookmarked resources */}
           <div>
             <h2 className="mb-4 text-lg font-semibold">
-              Saved Resources ({bookmarkedResources.length})
+              {fr ? "Ressources enregistrées" : "Saved Resources"} ({bookmarkedResources.length})
             </h2>
             {bookmarkedResources.length === 0 ? (
               <p className="text-sm text-text-secondary">
-                Nothing saved yet. Explore the{" "}
+                {fr ? "Aucune ressource enregistrée. Explorez les" : "Nothing saved yet. Explore the"}{" "}
                 <Link href="/resources" className="text-accent">
-                  resource shelf
+                  {fr ? "ressources" : "resource shelf"}
                 </Link>{" "}
-                when you need a course, tool, or deeper explanation.
+                {fr ? "lorsque vous recherchez un cours, un outil ou une explication plus approfondie." : "when you need a course, tool, or deeper explanation."}
               </p>
             ) : (
               <div className="flex flex-col gap-2">

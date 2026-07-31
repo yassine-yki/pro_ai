@@ -2,6 +2,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { getAllPapers, getPaper, getRelatedPapers } from "@/lib/data";
+import { getServerLocale } from "@/lib/i18n/server";
+
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,10 +23,12 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function PaperPage({ params }: Props) {
   const { slug } = await params;
-  const paper = getPaper(slug);
+  const locale = getServerLocale();
+  const fr = locale === "fr";
+  const paper = getPaper(slug, locale);
   if (!paper) notFound();
 
-  const related = getRelatedPapers(slug);
+  const related = getRelatedPapers(slug, 3, locale);
 
   return (
     <section className="py-20">
@@ -32,7 +37,7 @@ export default async function PaperPage({ params }: Props) {
           href="/library"
           className="mb-8 inline-flex items-center gap-1.5 text-sm text-text-secondary no-underline hover:text-text"
         >
-          <ArrowLeft size={16} /> Paper Library
+          <ArrowLeft size={16} /> {fr ? "Bibliothèque d’articles" : "Paper Library"}
         </Link>
 
         {/* Header */}
@@ -71,20 +76,20 @@ export default async function PaperPage({ params }: Props) {
 
         {/* Summary */}
         <div className="mb-10">
-          <h2 className="mb-3 text-lg font-semibold">Plain-English Summary</h2>
+          <h2 className="mb-3 text-lg font-semibold">{fr ? "Synthèse" : "Plain-English Summary"}</h2>
           <p className="text-base leading-relaxed text-text-secondary">{paper.summary}</p>
         </div>
 
         {/* Impact */}
         <div className="mb-10">
-          <h2 className="mb-3 text-lg font-semibold">Why This Paper Matters</h2>
+          <h2 className="mb-3 text-lg font-semibold">{fr ? "Pourquoi cet article est important" : "Why This Paper Matters"}</h2>
           <p className="text-base leading-relaxed text-text-secondary">{paper.impact}</p>
         </div>
 
         {/* Related */}
         {related.length > 0 && (
           <div className="border-t border-border pt-8">
-            <h2 className="mb-4 text-lg font-semibold">Read Next</h2>
+            <h2 className="mb-4 text-lg font-semibold">{fr ? "Poursuivre la lecture" : "Read Next"}</h2>
             <div className="flex flex-col gap-3">
               {related.map((p) => (
                 <Link

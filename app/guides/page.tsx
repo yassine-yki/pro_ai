@@ -1,18 +1,22 @@
 import { ArrowRight } from "lucide-react";
 import { getAllGuides } from "@/lib/data";
+import { getServerLocale } from "@/lib/i18n/server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = { title: "Guides — AI Atlas" };
 
 export default function GuidesPage() {
-  const guides = getAllGuides();
+  const locale = getServerLocale();
+  const fr = locale === "fr";
+  const guides = getAllGuides(locale);
 
   return (
     <section className="py-20">
       <div className="container-content">
         <h1 className="mb-3 font-display text-[40px]">Guides</h1>
         <p className="mb-12 text-base leading-relaxed text-text-secondary">
-          Practical reference material: how to start, how to read papers, how to use math notation,
-          and honest answers to common questions.
+          {fr ? "Des références pratiques pour débuter, lire un article scientifique, comprendre les notations mathématiques et obtenir des réponses franches aux questions fréquentes." : "Practical reference material: how to start, how to read papers, how to use math notation, and honest answers to common questions."}
         </p>
 
         <div className="flex flex-col gap-4">
@@ -32,10 +36,10 @@ export default function GuidesPage() {
 
         <div className="mt-12 rounded-xl border border-border bg-surface p-6 text-center">
           <p className="mb-2 text-sm text-text-secondary">
-            Guide content will be written as MDX files — see the setup instructions for details.
+            {fr ? "Le contenu détaillé des guides sera publié au format MDX." : "Guide content will be written as MDX files — see the setup instructions for details."}
           </p>
           <p className="text-sm font-medium text-accent">
-            Each guide will be a full, readable article with the same design as module pages.
+            {fr ? "Chaque guide prendra la forme d’un article complet et lisible, cohérent avec la présentation des modules." : "Each guide will be a full, readable article with the same design as module pages."}
           </p>
         </div>
       </div>

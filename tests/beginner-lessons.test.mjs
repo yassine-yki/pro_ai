@@ -40,7 +40,8 @@ test("beginner M1 includes visual interactions across the full learning journey"
 
   assert.ok((experience.match(/<JourneyChapter/g) ?? []).length >= 4);
   assert.match(experience, /15 min/);
-  assert.match(experience, /M2: How Machines Learn/);
+  assert.match(experience, /How Machines Learn/);
+  assert.match(experience, /Comment les machines apprennent/);
 });
 
 test("every remaining Beginner module has a dedicated lesson definition", async () => {
@@ -60,7 +61,8 @@ test("every remaining Beginner module has a dedicated lesson definition", async 
   }
 
   assert.doesNotMatch(definitions, /Neural Networks|NeuronPlayground|M7: m7/);
-  assert.match(route, /<BeginnerModuleExperience lesson=\{beginnerLesson\}/);
+  assert.match(route, /<BeginnerModuleExperience/);
+  assert.match(route, /localizeBeginnerLesson\(beginnerLesson, locale\)/);
 });
 
 test("Beginner M2 through M6 each include a distinct interactive lab", async () => {

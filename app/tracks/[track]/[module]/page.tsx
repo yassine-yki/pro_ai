@@ -14,6 +14,10 @@ import { StudyChecklist } from "@/components/tracks/StudyChecklist";
 import { BeginnerModuleExperience } from "@/components/tracks/beginner/BeginnerModuleExperience";
 import { otherBeginnerLessons } from "@/components/tracks/beginner/OtherBeginnerLessons";
 import { WhatIsAIExperience } from "@/components/tracks/beginner/WhatIsAIExperience";
+import { getServerLocale } from "@/lib/i18n/server";
+import { localizeBeginnerLesson } from "@/lib/i18n/beginner-fr";
+
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ track: string; module: string }>;
@@ -40,16 +44,23 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ModulePage({ params }: Props) {
   const { track: trackSlug, module: moduleId } = await params;
-  const result = getModule(trackSlug as TrackSlug, moduleId);
+  const locale = getServerLocale();
+  const fr = locale === "fr";
+  const result = getModule(trackSlug as TrackSlug, moduleId, locale);
   if (!result) notFound();
 
   if (trackSlug === "beginner" && moduleId === "M1") {
-    return <WhatIsAIExperience />;
+    return <WhatIsAIExperience locale={locale} />;
   }
 
   const beginnerLesson = otherBeginnerLessons[moduleId];
   if (trackSlug === "beginner" && beginnerLesson) {
-    return <BeginnerModuleExperience lesson={beginnerLesson} />;
+    return (
+      <BeginnerModuleExperience
+        lesson={localizeBeginnerLesson(beginnerLesson, locale)}
+        locale={locale}
+      />
+    );
   }
 
   const { module: lesson, track, index, prev, next } = result;
@@ -71,7 +82,7 @@ export default async function ModulePage({ params }: Props) {
           className="mb-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-text-secondary"
         >
           <Link href="/tracks" className="no-underline hover:text-text">
-            Tracks
+            {fr ? "Parcours" : "Tracks"}
           </Link>
           <span>/</span>
           <Link
@@ -93,7 +104,7 @@ export default async function ModulePage({ params }: Props) {
                 color: track.color,
               }}
             >
-              Module {index + 1} of {track.modules.length}
+              Module {index + 1} {fr ? "sur" : "of"} {track.modules.length}
             </span>
             <span className="inline-flex items-center gap-1.5 text-sm text-text-secondary">
               <Clock size={15} /> {lesson.time}
@@ -113,12 +124,12 @@ export default async function ModulePage({ params }: Props) {
               <div className="mb-8 flex gap-3 rounded-2xl border border-border bg-surface-soft p-4 text-sm">
                 <Lightbulb size={19} className="mt-0.5 shrink-0 text-accent" />
                 <p>
-                  <strong>Before you begin:</strong>{" "}
+                  <strong>{fr ? "Avant de commencer :" : "Before you begin:"}</strong>{" "}
                   {lesson.requires === "all" ? (
-                    "Complete the previous modules so this material has a firm base."
+                    fr ? "Terminez les modules précédents afin d’aborder cette matière sur des bases solides." : "Complete the previous modules so this material has a firm base."
                   ) : (
                     <>
-                      Be comfortable with{" "}
+                      {fr ? "Assurez-vous de maîtriser" : "Be comfortable with"}{" "}
                       <Link
                         href={`/tracks/${track.slug}/${lesson.requires}`}
                         className="font-semibold text-accent"
@@ -133,7 +144,7 @@ export default async function ModulePage({ params }: Props) {
             )}
 
             <div className="mb-12 rounded-[22px] border border-border bg-surface p-6 sm:p-8">
-              <div className="eyebrow mb-4">What you will be able to do</div>
+              <div className="eyebrow mb-4">{fr ? "Ce que vous saurez faire" : "What you will be able to do"}</div>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {lesson.topics.map((topic) => (
                   <li key={topic} className="flex gap-2 text-sm leading-relaxed">
@@ -142,8 +153,7 @@ export default async function ModulePage({ params }: Props) {
                       className="mt-0.5 shrink-0"
                       style={{ color: track.color }}
                     />
-                    Explain <strong>{topic}</strong> in your own words and connect
-                    it to the module&apos;s main idea.
+                    {fr ? "Expliquer" : "Explain"} <strong>{topic}</strong> {fr ? "avec vos propres mots et le relier à l’idée centrale du module." : "in your own words and connect it to the module's main idea."}
                   </li>
                 ))}
               </ul>
@@ -151,11 +161,12 @@ export default async function ModulePage({ params }: Props) {
 
             <div>
               <div className="mb-8">
-                <div className="eyebrow mb-2">Lesson map</div>
-                <h2 className="font-display text-4xl">Build the mental model</h2>
+                <div className="eyebrow mb-2">{fr ? "Carte de la leçon" : "Lesson map"}</div>
+                <h2 className="font-display text-4xl">{fr ? "Construisez votre modèle mental" : "Build the mental model"}</h2>
                 <p className="mt-3 max-w-[680px] text-sm leading-relaxed text-text-secondary">
-                  Move through one concept at a time. Pause after each section and
-                  explain it without looking before checking it off.
+                  {fr
+                    ? "Progressez notion par notion. Après chaque section, faites une pause et tentez de l’expliquer sans consulter la page avant de la valider."
+                    : "Move through one concept at a time. Pause after each section and explain it without looking before checking it off."}
                 </p>
               </div>
 
@@ -175,14 +186,14 @@ export default async function ModulePage({ params }: Props) {
                       <h3 className="text-xl font-bold">{topic}</h3>
                     </div>
                     <p className="leading-relaxed text-text-secondary">
-                      Explore {topic.toLowerCase()} as part of {lesson.title.toLowerCase()}.
-                      Focus first on the intuition, then the mechanism, and finally
-                      where the idea succeeds or breaks down in practice.
+                      {fr ? "Étudiez" : "Explore"} {topic.toLowerCase()} {fr ? "dans le cadre de" : "as part of"} {lesson.title.toLowerCase()}.
+                      {fr
+                        ? " Commencez par l’intuition, examinez ensuite le mécanisme, puis identifiez les situations où l’approche réussit ou atteint ses limites."
+                        : " Focus first on the intuition, then the mechanism, and finally where the idea succeeds or breaks down in practice."}
                     </p>
                     <div className="mt-6 rounded-xl bg-surface-soft p-4 text-sm">
-                      <strong>Retrieval prompt:</strong> How would you explain {topic.toLowerCase()} to
-                      someone who understands the previous concept but has never
-                      encountered this one?
+                      <strong>{fr ? "Question de rappel actif :" : "Retrieval prompt:"}</strong>{" "}
+                      {fr ? `Comment expliqueriez-vous ${topic.toLowerCase()} à une personne qui maîtrise la notion précédente, mais n’a jamais rencontré celle-ci ?` : `How would you explain ${topic.toLowerCase()} to someone who understands the previous concept but has never encountered this one?`}
                     </div>
                   </article>
                 ))}
@@ -195,8 +206,8 @@ export default async function ModulePage({ params }: Props) {
 
             {relatedPapers.length > 0 && (
               <div className="mb-10">
-                <div className="eyebrow mb-2">Go deeper</div>
-                <h2 className="mb-5 font-display text-3xl">Related papers</h2>
+                <div className="eyebrow mb-2">{fr ? "Pour aller plus loin" : "Go deeper"}</div>
+                <h2 className="mb-5 font-display text-3xl">{fr ? "Articles associés" : "Related papers"}</h2>
                 <div className="grid gap-3">
                   {relatedPapers.map((paper) => (
                     <Link
@@ -230,12 +241,12 @@ export default async function ModulePage({ params }: Props) {
               color={track.color}
             />
             <div className="rounded-[20px] border border-border bg-surface p-5">
-              <div className="eyebrow mb-3">Study rhythm</div>
+              <div className="eyebrow mb-3">{fr ? "Rythme d’étude" : "Study rhythm"}</div>
               <ol className="space-y-3 text-sm text-text-secondary">
-                <li><strong className="text-text">1.</strong> Read for the main idea.</li>
-                <li><strong className="text-text">2.</strong> Close the page and recall it.</li>
-                <li><strong className="text-text">3.</strong> Revisit what felt fuzzy.</li>
-                <li><strong className="text-text">4.</strong> Mark the concept complete.</li>
+                <li><strong className="text-text">1.</strong> {fr ? "Lire pour saisir l’idée centrale." : "Read for the main idea."}</li>
+                <li><strong className="text-text">2.</strong> {fr ? "Fermer la page et reformuler de mémoire." : "Close the page and recall it."}</li>
+                <li><strong className="text-text">3.</strong> {fr ? "Revenir sur ce qui reste imprécis." : "Revisit what felt fuzzy."}</li>
+                <li><strong className="text-text">4.</strong> {fr ? "Valider la notion une fois maîtrisée." : "Mark the concept complete."}</li>
               </ol>
             </div>
           </div>
@@ -264,7 +275,7 @@ export default async function ModulePage({ params }: Props) {
               href="/tracks"
               className="btn btn-primary justify-end sm:justify-self-end"
             >
-              Choose another track <ArrowRight size={16} />
+              {fr ? "Choisir un autre parcours" : "Choose another track"} <ArrowRight size={16} />
             </Link>
           )}
         </div>

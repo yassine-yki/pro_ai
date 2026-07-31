@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function DarkModeToggle() {
   const [dark, setDark] = useState(false);
+  const { locale } = useLanguage();
 
   useEffect(() => {
     // Check localStorage or system preference on mount
@@ -28,7 +30,7 @@ export function DarkModeToggle() {
     <button
       onClick={toggle}
       className="btn-ghost flex items-center justify-center rounded-lg border border-border p-2 text-text-secondary transition hover:bg-surface"
-      aria-label="Toggle dark mode"
+      aria-label={locale === "fr" ? "Changer le thème clair ou sombre" : "Toggle dark mode"}
     >
       {dark ? <Sun size={18} /> : <Moon size={18} />}
     </button>

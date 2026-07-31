@@ -4,25 +4,27 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Route, X } from "lucide-react";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { DarkModeToggle } from "@/components/ui/DarkModeToggle";
 import { SearchButton, SearchDialog } from "@/components/ui/SearchDialog";
-
-const navLinks = [
-  { label: "Tracks", href: "/tracks" },
-  { label: "Math", href: "/math" },
-  { label: "Papers", href: "/library" },
-  { label: "Resources", href: "/resources" },
-  { label: "Glossary", href: "/glossary" },
-];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const { t } = useLanguage();
+  const navLinks = [
+    { label: t("tracks"), href: "/tracks" },
+    { label: t("math"), href: "/math" },
+    { label: t("papers"), href: "/library" },
+    { label: t("resources"), href: "/resources" },
+    { label: t("glossary"), href: "/glossary" },
+  ];
 
   return (
     <>
       <nav
-        aria-label="Primary navigation"
+        aria-label={t("primaryNavigation")}
         className="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur-xl"
       >
         <div className="container-wide flex h-[68px] items-center justify-between">
@@ -58,17 +60,18 @@ export function Navbar() {
 
           <div className="flex items-center gap-2">
             <SearchButton />
+            <LanguageSwitcher compact />
             <DarkModeToggle />
             <Link
               href="/dashboard"
               className="btn btn-primary hidden text-sm sm:inline-flex"
             >
-              My learning
+              {t("myLearning")}
             </Link>
             <button
               onClick={() => setMobileOpen(true)}
               className="rounded-lg p-2 text-text lg:hidden"
-              aria-label="Open menu"
+              aria-label={t("openMenu")}
               aria-expanded={mobileOpen}
             >
               <Menu size={22} />
@@ -82,11 +85,11 @@ export function Navbar() {
           <button
             onClick={() => setMobileOpen(false)}
             className="absolute right-4 top-4 rounded-lg p-2 text-text"
-            aria-label="Close menu"
+            aria-label={t("closeMenu")}
           >
             <X size={24} />
           </button>
-          <div className="mb-8 font-display text-3xl">Where to next?</div>
+          <div className="mb-8 font-display text-3xl">{t("whereNext")}</div>
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <Link
@@ -103,14 +106,14 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className="rounded-xl border-b border-border py-4 font-display text-2xl text-text no-underline"
             >
-              Guides
+              {t("guides")}
             </Link>
             <Link
               href="/dashboard"
               onClick={() => setMobileOpen(false)}
               className="btn btn-primary mt-5 text-base"
             >
-              My learning
+              {t("myLearning")}
             </Link>
           </div>
         </div>

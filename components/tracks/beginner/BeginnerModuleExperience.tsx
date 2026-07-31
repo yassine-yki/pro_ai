@@ -15,6 +15,8 @@ import {
   BeginnerMission,
   HookPoll,
 } from "@/components/tracks/beginner/BeginnerModuleInteractives";
+import type { Locale } from "@/lib/i18n/config";
+import { formatMessage } from "@/lib/i18n/messages";
 
 export interface BeginnerLessonDefinition {
   moduleId: string;
@@ -60,23 +62,29 @@ export interface BeginnerLessonDefinition {
 
 export function BeginnerModuleExperience({
   lesson,
+  locale,
 }: {
   lesson: BeginnerLessonDefinition;
+  locale: Locale;
 }) {
+  const fr = locale === "fr";
+  const t = (key: Parameters<typeof formatMessage>[1], values?: Record<string, string | number>) =>
+    formatMessage(locale, key, values);
+
   return (
     <main>
       <header className="hero-grid border-b border-border py-12 sm:py-20">
         <div className="container-wide">
           <nav
-            aria-label="Breadcrumb"
+            aria-label={fr ? "Fil d’Ariane" : "Breadcrumb"}
             className="mb-9 flex flex-wrap items-center gap-2 text-xs font-semibold text-text-secondary"
           >
             <Link href="/tracks" className="no-underline hover:text-text">
-              Tracks
+              {t("tracks")}
             </Link>
             <span>/</span>
             <Link href="/tracks/beginner" className="no-underline hover:text-text">
-              Beginner
+              {fr ? "Débutant" : "Beginner"}
             </Link>
             <span>/</span>
             <span className="text-text">{lesson.moduleId}</span>
@@ -86,7 +94,7 @@ export function BeginnerModuleExperience({
             <div>
               <div className="mb-5 flex flex-wrap items-center gap-3">
                 <span className="tag border-beginner/30 bg-beginner/10 text-beginner">
-                  Beginner · Mission {lesson.number}
+                  {fr ? "Débutant" : "Beginner"} · Mission {lesson.number}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
                   <Clock3 size={14} /> {lesson.duration}
@@ -100,10 +108,10 @@ export function BeginnerModuleExperience({
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#chapter-1" className="btn btn-primary">
-                  Begin mission <ArrowRight size={16} />
+                  {t("startMission")} <ArrowRight size={16} />
                 </a>
                 <Link href="/tracks/beginner" className="btn btn-ghost">
-                  Track overview
+                  {t("trackOverview")}
                 </Link>
               </div>
             </div>
@@ -136,7 +144,7 @@ export function BeginnerModuleExperience({
 
       <div className="sticky top-[68px] z-30 border-b border-border bg-bg/90 backdrop-blur">
         <nav
-          aria-label="Lesson chapters"
+          aria-label={fr ? "Chapitres de la leçon" : "Lesson chapters"}
           className="container-wide flex gap-1 overflow-x-auto py-3"
         >
           {lesson.chapters.map((chapter, index) => (
@@ -156,7 +164,7 @@ export function BeginnerModuleExperience({
             className="flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-text-secondary no-underline transition hover:bg-surface hover:text-beginner"
           >
             <Sparkles size={13} />
-            Final mission
+            {t("finalMission")}
           </a>
         </nav>
       </div>
@@ -166,7 +174,7 @@ export function BeginnerModuleExperience({
           <div className="rounded-[24px] border border-beginner/20 bg-beginner/7 p-6 sm:p-8">
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-beginner">
               <BookOpen size={15} />
-              By the end
+              {t("byTheEnd")}
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {lesson.goals.map((goal) => (
@@ -210,9 +218,9 @@ export function BeginnerModuleExperience({
         <section className="border-t border-border py-14 sm:py-20">
           <div className="mb-8">
             <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-beginner">
-              Retrieval practice
+              {t("retrievalPractice")}
             </div>
-            <h2 className="mt-2 font-display text-5xl">Check your mental model</h2>
+            <h2 className="mt-2 font-display text-5xl">{t("checkMentalModel")}</h2>
           </div>
           <KnowledgeCheck questions={lesson.questions} showHeader={false} />
         </section>
@@ -225,10 +233,10 @@ export function BeginnerModuleExperience({
           <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.15em] text-beginner">
-                Mission {lesson.number} complete
+                {t("missionComplete", { number: lesson.number })}
               </div>
               <h2 className="mt-4 max-w-[600px] font-display text-4xl sm:text-5xl">
-                One more layer of the AI map is yours.
+                {t("mapLayerComplete")}
               </h2>
             </div>
             {lesson.next ? (
@@ -243,7 +251,7 @@ export function BeginnerModuleExperience({
                 href="/tracks/intermediate"
                 className="btn shrink-0 bg-bg text-text-primary hover:bg-beginner hover:text-white"
               >
-                Explore Intermediate <ArrowRight size={16} />
+                {t("exploreIntermediate")} <ArrowRight size={16} />
               </Link>
             )}
           </div>
