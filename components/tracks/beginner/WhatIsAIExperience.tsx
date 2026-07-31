@@ -5,8 +5,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  Bot,
-  BrainCircuit,
   Check,
   ChevronRight,
   Clock3,
@@ -311,96 +309,6 @@ function LearningLoopPlayground() {
   );
 }
 
-const familyLevels = {
-  ai: {
-    label: "Artificial intelligence",
-    short: "The big field",
-    detail:
-      "Any engineered system designed to perform tasks associated with perception, language, reasoning, prediction, or decision-making.",
-  },
-  ml: {
-    label: "Machine learning",
-    short: "Learns from data",
-    detail:
-      "A part of AI where behavior is learned from examples instead of specifying every rule by hand.",
-  },
-  dl: {
-    label: "Deep learning",
-    short: "Uses layered neural networks",
-    detail:
-      "A part of machine learning built from neural networks with many layers. It powers much of modern vision, speech, and generative AI.",
-  },
-} as const;
-
-function AIFamilyMap() {
-  const [selected, setSelected] = useState<keyof typeof familyLevels>("ml");
-  const current = familyLevels[selected];
-
-  return (
-    <div className="grid gap-5 rounded-[24px] border border-border bg-surface p-5 sm:p-7 md:grid-cols-[1.05fr_0.95fr]">
-      <div
-        className="flex min-h-[340px] items-center justify-center rounded-2xl bg-bg p-4"
-        aria-label="Nested relationship between AI, machine learning, and deep learning"
-      >
-        <div className="relative h-[290px] w-[290px]">
-          <button
-            type="button"
-            onClick={() => setSelected("ai")}
-            aria-label="Artificial intelligence: the full field"
-            className={`absolute inset-0 flex items-start justify-center rounded-full border-2 pt-7 transition ${
-              selected === "ai"
-                ? "border-beginner bg-beginner/12"
-                : "border-beginner/25 bg-beginner/5"
-            }`}
-          >
-            <span className="text-xs font-bold text-beginner">AI</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelected("ml")}
-            aria-label="Machine learning: a subset of artificial intelligence"
-            className={`absolute left-1/2 top-[76px] z-10 flex h-[205px] w-[205px] -translate-x-1/2 items-start justify-center rounded-full border-2 pt-7 transition ${
-              selected === "ml"
-                ? "border-intermediate bg-intermediate/15"
-                : "border-intermediate/30 bg-[color-mix(in_srgb,var(--surface)_92%,#059669)]"
-            }`}
-          >
-            <span className="text-xs font-bold text-intermediate">ML</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelected("dl")}
-            aria-label="Deep learning: a subset of machine learning"
-            className={`absolute bottom-[9px] left-1/2 z-20 flex h-[120px] w-[120px] -translate-x-1/2 items-center justify-center rounded-full border-2 transition ${
-              selected === "dl"
-                ? "border-advanced bg-advanced/20"
-                : "border-advanced/30 bg-[color-mix(in_srgb,var(--surface)_90%,#D97706)]"
-            }`}
-          >
-            <span className="text-xs font-bold text-advanced">Deep learning</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="flex flex-col justify-center">
-        <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-beginner">
-          Tap a circle
-        </div>
-        <h3 className="mt-2 font-display text-4xl">{current.label}</h3>
-        <div className="mt-3 text-sm font-bold text-beginner">{current.short}</div>
-        <p className="mt-4 leading-relaxed text-text-secondary">
-          {current.detail}
-        </p>
-        <div className="mt-6 rounded-xl bg-surface-soft p-4 text-sm text-text-secondary">
-          <strong className="text-text">Remember:</strong> all deep learning is
-          machine learning, and all machine learning belongs to AI—but AI also
-          includes systems that use explicit rules and search.
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const capabilities = [
   {
     id: "see",
@@ -498,89 +406,6 @@ function CapabilityExplorer() {
           </div>
           <p className="mt-4 text-sm text-text-secondary">
             <strong className="text-text">Examples:</strong> {capability.example}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const milestones = [
-  {
-    year: "1950",
-    title: "The question",
-    text: "Alan Turing asks whether machines can think and proposes an imitation game.",
-  },
-  {
-    year: "1956",
-    title: "A field gets its name",
-    text: "The Dartmouth workshop popularizes the term “artificial intelligence.”",
-  },
-  {
-    year: "1997",
-    title: "Chess breakthrough",
-    text: "IBM Deep Blue defeats world chess champion Garry Kasparov.",
-  },
-  {
-    year: "2012",
-    title: "Deep learning takes off",
-    text: "A neural network called AlexNet transforms computer vision.",
-  },
-  {
-    year: "2017",
-    title: "Transformers arrive",
-    text: "The transformer architecture creates a powerful new way to process sequences.",
-  },
-  {
-    year: "Today",
-    title: "AI becomes a general tool",
-    text: "Models can work across language, images, audio, science, and software—while remaining imperfect.",
-  },
-] as const;
-
-function HistoryTimeline() {
-  const [selected, setSelected] = useState(0);
-  const milestone = milestones[selected];
-
-  return (
-    <div className="rounded-[24px] border border-border bg-surface p-5 sm:p-7">
-      <div className="mb-8 overflow-x-auto pb-2">
-        <div className="relative flex min-w-[620px] justify-between">
-          <div className="absolute left-4 right-4 top-4 h-px bg-border" />
-          {milestones.map((item, index) => (
-            <button
-              key={item.year}
-              type="button"
-              onClick={() => setSelected(index)}
-              className="relative z-10 flex w-20 flex-col items-center gap-2"
-            >
-              <span
-                className={`flex h-8 w-8 items-center justify-center rounded-full border-2 transition ${
-                  selected === index
-                    ? "border-beginner bg-beginner text-white"
-                    : "border-border bg-surface text-text-secondary hover:border-beginner/50"
-                }`}
-              >
-                {selected === index ? <Check size={14} /> : index + 1}
-              </span>
-              <span
-                className={`text-xs font-bold ${
-                  selected === index ? "text-beginner" : "text-text-secondary"
-                }`}
-              >
-                {item.year}
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid gap-5 rounded-2xl bg-bg p-6 sm:grid-cols-[110px_1fr] sm:items-center">
-        <div className="font-display text-5xl text-beginner">{milestone.year}</div>
-        <div>
-          <h3 className="text-xl font-bold">{milestone.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-            {milestone.text}
           </p>
         </div>
       </div>
@@ -742,15 +567,15 @@ const beginnerQuestions: KnowledgeQuestion[] = [
       "Machine learning estimates useful patterns from data instead of requiring a person to specify every decision rule.",
   },
   {
-    prompt: "Which relationship is correct?",
+    prompt: "What does narrow AI mean?",
     options: [
-      "AI is inside deep learning",
-      "Deep learning is inside machine learning, which is inside AI",
-      "AI, ML, and deep learning are unrelated",
+      "A system built for particular capabilities or domains",
+      "A system with no data",
+      "A system that thinks exactly like a person",
     ],
-    answer: 1,
+    answer: 0,
     explanation:
-      "Deep learning is one family of machine learning methods, and machine learning is one approach within the wider AI field.",
+      "Narrow AI can be highly capable, but it is built and evaluated for a limited set of tasks or domains.",
   },
   {
     prompt: "What should an AI mission define before training begins?",
@@ -766,12 +591,9 @@ const beginnerQuestions: KnowledgeQuestion[] = [
 ];
 
 const chapters = [
-  ["hook", "Spot the difference"],
   ["idea", "The big idea"],
   ["learning", "How learning works"],
-  ["family", "AI, ML & deep learning"],
   ["capabilities", "What AI can do"],
-  ["history", "How we got here"],
   ["mission", "Your mission"],
 ] as const;
 
@@ -814,7 +636,7 @@ function JourneyChapter({
 export function WhatIsAIExperience() {
   const [journeyOpen, setJourneyOpen] = useState(false);
   const chapterCount = chapters.length;
-  const duration = useMemo(() => "15–20 min", []);
+  const duration = useMemo(() => "15 min", []);
 
   return (
     <main>
@@ -856,7 +678,7 @@ export function WhatIsAIExperience() {
                 makes a machine capable of learning.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#hook" className="btn btn-primary">
+                <a href="#idea" className="btn btn-primary">
                   Start the challenge <ArrowRight size={16} />
                 </a>
                 <button
@@ -899,50 +721,8 @@ export function WhatIsAIExperience() {
 
       <div className="container-content">
         <JourneyChapter
-          id="hook"
-          number="01"
-          eyebrow="Notice the clue"
-          title="Not every smart-looking machine is AI"
-          intro="A system can look impressive while following a small set of instructions. The clue is not whether it uses a computer—it is how its behavior was created."
-        >
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              {
-                icon: Zap,
-                title: "Fixed automation",
-                text: "A person specifies the decision rules.",
-                color: "text-advanced",
-              },
-              {
-                icon: BrainCircuit,
-                title: "Machine learning",
-                text: "The system estimates rules from examples.",
-                color: "text-beginner",
-              },
-              {
-                icon: Bot,
-                title: "AI",
-                text: "The wider goal: machines performing intelligent tasks.",
-                color: "text-intermediate",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="rounded-2xl border border-border bg-surface p-5">
-                  <Icon size={22} className={item.color} />
-                  <h3 className="mt-4 font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                    {item.text}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </JourneyChapter>
-
-        <JourneyChapter
           id="idea"
-          number="02"
+          number="01"
           eyebrow="One-sentence definition"
           title="AI is the craft of making machines perform intelligent tasks"
           intro="Those tasks include recognizing objects, understanding language, predicting what may happen, generating new material, and choosing actions."
@@ -983,7 +763,7 @@ export function WhatIsAIExperience() {
 
         <JourneyChapter
           id="learning"
-          number="03"
+          number="02"
           eyebrow="See the mechanism"
           title="Learning means improving from examples"
           intro="Instead of listing every possible rule, we show a model examples and feedback. Training changes the model until its predictions become more useful."
@@ -992,18 +772,8 @@ export function WhatIsAIExperience() {
         </JourneyChapter>
 
         <JourneyChapter
-          id="family"
-          number="04"
-          eyebrow="Build the map"
-          title="AI, machine learning, and deep learning are nested ideas"
-          intro="These terms are often used as if they mean the same thing. They describe related layers of one field."
-        >
-          <AIFamilyMap />
-        </JourneyChapter>
-
-        <JourneyChapter
           id="capabilities"
-          number="05"
+          number="03"
           eyebrow="Explore the toolbox"
           title="Most AI systems are specialists, not general minds"
           intro="Modern systems can be excellent at one family of tasks and unreliable outside it. Tap each capability to see what goes in and what comes out."
@@ -1032,18 +802,8 @@ export function WhatIsAIExperience() {
         </JourneyChapter>
 
         <JourneyChapter
-          id="history"
-          number="06"
-          eyebrow="Six turning points"
-          title="AI grew through waves of ideas, data, and computing power"
-          intro="The field did not suddenly appear with chatbots. Move through a few milestones to see how today’s systems became possible."
-        >
-          <HistoryTimeline />
-        </JourneyChapter>
-
-        <JourneyChapter
           id="mission"
-          number="07"
+          number="04"
           eyebrow="Put it together"
           title="A good AI project begins with the problem—not the model"
           intro="Before choosing an algorithm, define what the system should do, what it can learn from, and how people will judge its behavior."

@@ -2,65 +2,57 @@
   "name": "Beginner",
   "slug": "beginner",
   "color": "#7C3AED",
-  "tagline": "No math or coding required. Understand what AI is and how it works.",
-  "hours": 40,
+  "tagline": "No math or coding required. Understand what AI is and use it thoughtfully.",
+  "hours": 2,
   "prerequisites": "None",
   "modules": [
     {
       "id": "M1",
       "title": "What is AI?",
-      "time": "2 weeks",
-      "topics": ["AI", "ML", "Deep Learning", "History", "Applications"],
+      "time": "15 min",
+      "topics": ["AI", "Machine Learning", "Capabilities", "Applications"],
       "requires": null,
-      "description": "Defining AI/ML/DL, narrow vs general AI, history from the 1950s to today, and real-world applications across industries."
+      "description": "Recognize AI, separate learning from fixed automation, and explore what today's AI systems can and cannot do."
     },
     {
       "id": "M2",
       "title": "How Machines Learn",
-      "time": "2 weeks",
-      "topics": ["Supervised Learning", "Unsupervised Learning", "RL", "Overfitting"],
+      "time": "15 min",
+      "topics": ["Examples", "Training", "Testing", "Overfitting"],
       "requires": null,
-      "description": "Learning from data, the three paradigms of machine learning, what a model actually is, training vs inference, and the overfitting trap."
+      "description": "See how examples become predictions and why performance on new data matters more than memorizing practice data."
     },
     {
       "id": "M3",
-      "title": "Neural Networks, Visually",
-      "time": "2 weeks",
-      "topics": ["Neurons", "Layers", "Weights", "Forward Pass"],
+      "title": "Types of AI Systems",
+      "time": "15 min",
+      "topics": ["Prediction", "Clustering", "Generative AI", "Agents"],
       "requires": "M2",
-      "description": "The artificial neuron, input/hidden/output layers, weights and biases, the forward pass explained visually, and why depth matters."
+      "description": "Match different AI approaches to the tasks, data, and feedback they need."
     },
     {
       "id": "M4",
-      "title": "Types of AI Systems",
-      "time": "2 weeks",
-      "topics": ["CNNs", "Language Models", "Generative AI", "RL Agents"],
-      "requires": "M3",
-      "description": "Convolutional networks for vision, language models for text, recommender systems, generative AI, and reinforcement learning agents."
+      "title": "AI in the Real World",
+      "time": "15 min",
+      "topics": ["Healthcare", "Education", "Industry", "Creativity"],
+      "requires": null,
+      "description": "Follow AI from input to human decision across familiar real-world applications."
     },
     {
       "id": "M5",
-      "title": "AI in the Real World",
-      "time": "1 week",
-      "topics": ["Healthcare", "Climate", "Autonomous Vehicles", "Creativity"],
+      "title": "Ethics & Society",
+      "time": "15 min",
+      "topics": ["Bias", "Privacy", "Transparency", "Accountability"],
       "requires": null,
-      "description": "How AI is transforming healthcare, scientific discovery, climate modelling, autonomous vehicles, creative tools, and the workforce."
+      "description": "Notice unequal outcomes, protect sensitive data, and turn responsible-AI principles into practical safeguards."
     },
     {
       "id": "M6",
-      "title": "Ethics & Society",
-      "time": "2 weeks",
-      "topics": ["Bias", "Privacy", "Deepfakes", "Regulation"],
-      "requires": null,
-      "description": "What can go wrong with AI: algorithmic bias, surveillance, deepfakes, job displacement, and the evolving regulatory landscape."
-    },
-    {
-      "id": "M7",
       "title": "Your First Steps with AI Tools",
-      "time": "1 week",
-      "topics": ["Jupyter", "Pretrained Models", "Prompting", "Datasets"],
+      "time": "15 min",
+      "topics": ["Tool Choice", "Prompting", "Verification", "Privacy"],
       "requires": null,
-      "description": "Hands-on introduction: Jupyter notebooks, running a pretrained model, prompt engineering basics, and what real datasets look like."
+      "description": "Choose suitable tasks, write clearer prompts, verify important outputs, and keep human judgment in control."
     }
   ]
 }

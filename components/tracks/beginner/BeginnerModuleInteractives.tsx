@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Bot,
   Check,
-  CircleDot,
   Factory,
   GraduationCap,
   HeartPulse,
@@ -237,91 +236,6 @@ function ScoreCard({
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-soft">
         <div className={`h-full rounded-full transition-all ${color}`} style={{ width: `${value}%` }} />
       </div>
-    </div>
-  );
-}
-
-export function NeuronPlayground() {
-  const [x1, setX1] = useState(0.7);
-  const [x2, setX2] = useState(0.3);
-  const [w1, setW1] = useState(1.2);
-  const [w2, setW2] = useState(-0.8);
-  const [bias, setBias] = useState(0.1);
-  const weighted = x1 * w1 + x2 * w2 + bias;
-  const output = Math.max(0, weighted);
-
-  return (
-    <InteractiveFrame
-      title="Operate one artificial neuron"
-      description="Change inputs and weights; watch the signal flow"
-    >
-      <div className="bg-bg p-5 sm:p-7">
-        <div className="grid items-center gap-5 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
-          <div className="space-y-3">
-            <MiniSlider label="Input x₁" value={x1} setter={setX1} min={0} max={1} />
-            <MiniSlider label="Input x₂" value={x2} setter={setX2} min={0} max={1} />
-          </div>
-          <ArrowRight className="mx-auto rotate-90 text-text-secondary md:rotate-0" />
-          <div className="space-y-3">
-            <MiniSlider label="Weight w₁" value={w1} setter={setW1} min={-2} max={2} />
-            <MiniSlider label="Weight w₂" value={w2} setter={setW2} min={-2} max={2} />
-            <MiniSlider label="Bias b" value={bias} setter={setBias} min={-1} max={1} />
-          </div>
-          <ArrowRight className="mx-auto rotate-90 text-text-secondary md:rotate-0" />
-          <div className="rounded-[28px] border-2 border-beginner/35 bg-beginner/10 p-6 text-center">
-            <CircleDot size={34} className="mx-auto text-beginner" />
-            <div className="mt-4 text-[10px] font-bold uppercase tracking-wider text-beginner">
-              ReLU output
-            </div>
-            <div className="mt-1 font-display text-5xl">{output.toFixed(2)}</div>
-          </div>
-        </div>
-      </div>
-      <div className="grid border-t border-border sm:grid-cols-3">
-        <FormulaCell label="Weighted sum" value={`${weighted.toFixed(2)}`} />
-        <FormulaCell label="Activation" value="max(0, z)" />
-        <FormulaCell label="Signal passed on" value={output > 0 ? "Active" : "Silent"} />
-      </div>
-    </InteractiveFrame>
-  );
-}
-
-function MiniSlider({
-  label,
-  value,
-  setter,
-  min,
-  max,
-}: {
-  label: string;
-  value: number;
-  setter: (value: number) => void;
-  min: number;
-  max: number;
-}) {
-  return (
-    <label className="block rounded-xl border border-border bg-surface p-3 text-xs font-semibold text-text-secondary">
-      <span className="flex justify-between gap-2">
-        {label} <strong className="text-text">{value.toFixed(1)}</strong>
-      </span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step="0.1"
-        value={value}
-        onChange={(event) => setter(Number(event.target.value))}
-        className="mt-2 w-full accent-beginner"
-      />
-    </label>
-  );
-}
-
-function FormulaCell({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="border-border p-4 text-center sm:[&:not(:first-child)]:border-l">
-      <div className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">{label}</div>
-      <div className="mt-1 font-mono text-sm font-bold">{value}</div>
     </div>
   );
 }

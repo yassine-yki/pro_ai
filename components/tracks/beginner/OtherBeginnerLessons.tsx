@@ -1,19 +1,11 @@
 import type { ReactNode } from "react";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Eye,
-  Lock,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import type { BeginnerLessonDefinition } from "@/components/tracks/beginner/BeginnerModuleExperience";
 import {
   FairnessPlayground,
   ImpactExplorer,
   LearningExperiment,
-  NeuronPlayground,
   PromptWorkshop,
   SystemTypeSorter,
 } from "@/components/tracks/beginner/BeginnerModuleInteractives";
@@ -96,7 +88,7 @@ const m2: BeginnerLessonDefinition = {
   hero: "How machines\nlearn.",
   subtitle:
     "Turn examples into predictions, separate practice from the real test, and discover why a model can memorize without truly learning.",
-  duration: "18–22 min",
+  duration: "15 min",
   hook: {
     question: "A model scores 100% on the examples it studied. Is it ready?",
     options: ["Yes—perfect means finished", "Not until it handles new examples", "Only if it trained quickly"],
@@ -107,8 +99,7 @@ const m2: BeginnerLessonDefinition = {
   goals: [
     "Identify examples, features, labels, and predictions",
     "Explain what training changes inside a model",
-    "Separate training, validation, and test data",
-    "Recognize underfitting, overfitting, and generalisation",
+    "Separate practice from testing and recognize overfitting",
   ],
   visualSteps: [
     { label: "Observe", title: "Collect examples", text: "Show the system what the task looks like." },
@@ -170,23 +161,6 @@ const m2: BeginnerLessonDefinition = {
         </>
       ),
     },
-    {
-      id: "chapter-4",
-      eyebrow: "The real goal",
-      title: "Generalisation matters more than memorisation",
-      intro:
-        "Underfit models miss even the training pattern. Overfit models memorize training details. A useful model captures structure that continues to work beyond its study set.",
-      content: (
-        <CardGrid
-          items={[
-            { label: "Too simple", title: "Underfitting", text: "Training and new-data performance are both weak.", tone: "text-advanced" },
-            { label: "Too specific", title: "Overfitting", text: "Training looks excellent while new-data performance falls.", tone: "text-red-600 dark:text-red-300" },
-            { label: "The target", title: "Generalisation", text: "Performance remains useful on relevant unseen examples.", tone: "text-intermediate" },
-            { label: "Reality check", title: "Distribution shift", text: "The real world may change after the model is deployed.", tone: "text-beginner" },
-          ]}
-        />
-      ),
-    },
   ],
   questions: [
     {
@@ -220,141 +194,16 @@ const m2: BeginnerLessonDefinition = {
     completion: "You designed the skeleton of a real machine-learning experiment.",
   },
   previous: { id: "M1", title: "What is AI?" },
-  next: { id: "M3", title: "Neural Networks, Visually" },
+  next: { id: "M3", title: "Types of AI Systems" },
 };
 
 const m3: BeginnerLessonDefinition = {
   moduleId: "M3",
   number: "03",
-  hero: "Neural networks,\nmade visible.",
-  subtitle:
-    "Operate one artificial neuron, stack simple transformations into layers, and see how error signals teach a network.",
-  duration: "18–22 min",
-  hook: {
-    question: "What makes a neural network powerful?",
-    options: ["One enormous neuron", "Many simple units arranged in layers", "A perfect set of fixed rules"],
-    answer: 1,
-    explanation:
-      "Individual units perform simple calculations. Their power comes from composing many learned transformations across layers.",
-  },
-  goals: [
-    "Follow inputs, weights, bias, and activation through a neuron",
-    "Explain the roles of input, hidden, and output layers",
-    "Describe how deeper layers build representations",
-    "Connect prediction error to weight updates",
-  ],
-  visualSteps: [
-    { label: "Combine", title: "Weight the inputs", text: "Important signals receive stronger influence." },
-    { label: "Activate", title: "Transform the sum", text: "An activation controls what signal continues." },
-    { label: "Compose", title: "Stack many layers", text: "Simple steps become rich representations." },
-  ],
-  chapters: [
-    {
-      id: "chapter-1",
-      eyebrow: "Inside one unit",
-      title: "A neuron is a small adjustable calculation",
-      intro:
-        "Each input is multiplied by a weight, the weighted inputs are added with a bias, and an activation function transforms the result.",
-      content: <NeuronPlayground />,
-    },
-    {
-      id: "chapter-2",
-      eyebrow: "From one to many",
-      title: "Layers organize the flow of information",
-      intro:
-        "A layer receives a collection of numbers and produces a new collection. Stacking layers lets the network repeatedly reshape its representation.",
-      content: (
-        <Flow
-          steps={[
-            { label: "Input layer", text: "Receives pixels, words, measurements, or features." },
-            { label: "Hidden layers", text: "Build increasingly useful internal representations." },
-            { label: "Output layer", text: "Produces a score, value, category, or probability." },
-          ]}
-        />
-      ),
-    },
-    {
-      id: "chapter-3",
-      eyebrow: "What depth adds",
-      title: "Later layers combine patterns found earlier",
-      intro:
-        "In a vision network, early layers may react to edges, middle layers to textures or parts, and later layers to whole-object patterns. These descriptions are learned, not manually installed.",
-      content: (
-        <CardGrid
-          items={[
-            { label: "Layer 1", title: "Simple contrasts", text: "Respond to local edges, colors, or basic signal changes." },
-            { label: "Layer 2", title: "Small motifs", text: "Combine simple signals into corners, textures, or short patterns." },
-            { label: "Layer 3+", title: "Useful concepts", text: "Build task-specific representations from earlier motifs." },
-            { label: "Important", title: "Not human concepts", text: "Internal features can be useful without matching words people use." },
-          ]}
-        />
-      ),
-    },
-    {
-      id: "chapter-4",
-      eyebrow: "How it learns",
-      title: "Errors travel backward; information travels forward",
-      intro:
-        "A forward pass creates a prediction. A loss measures the mistake. Backpropagation works backward to estimate which weights contributed to it.",
-      content: (
-        <>
-          <Flow
-            steps={[
-              { label: "Forward", text: "Turn an input into a prediction." },
-              { label: "Compare", text: "Measure prediction error with a loss." },
-              { label: "Update", text: "Adjust weights to reduce similar mistakes." },
-            ]}
-          />
-          <Callout title="One update is not learning">
-            Networks repeat this loop across many batches. Useful behavior emerges
-            through accumulated small changes—not one dramatic correction.
-          </Callout>
-        </>
-      ),
-    },
-  ],
-  questions: [
-    {
-      prompt: "What does a weight control?",
-      options: ["An input's influence on the next calculation", "The number of training examples", "The model's file name"],
-      answer: 0,
-      explanation: "Weights scale incoming signals and are adjusted during training.",
-    },
-    {
-      prompt: "Why use activation functions?",
-      options: ["They introduce nonlinear transformations", "They store the dataset", "They guarantee fairness"],
-      answer: 0,
-      explanation: "Without nonlinear activations, many stacked linear layers collapse into one linear transformation.",
-    },
-    {
-      prompt: "What happens during a forward pass?",
-      options: ["The network produces a prediction", "The dataset is deleted", "Every weight becomes zero"],
-      answer: 0,
-      explanation: "The input flows through the current network parameters to create an output.",
-    },
-  ],
-  mission: {
-    title: "Explain a network without saying “magic”",
-    prompt: "Imagine a friend asks how a photo classifier works. Build an explanation from the actual information flow.",
-    steps: [
-      "Describe pixels entering as numbers rather than as a picture the machine “sees” like a person.",
-      "Explain that weights control how strongly signals influence later units.",
-      "Show how layers build useful representations from earlier patterns.",
-      "Finish with prediction, loss, and repeated weight updates.",
-    ],
-    completion: "You created a faithful beginner explanation of a neural network.",
-  },
-  previous: { id: "M2", title: "How Machines Learn" },
-  next: { id: "M4", title: "Types of AI Systems" },
-};
-
-const m4: BeginnerLessonDefinition = {
-  moduleId: "M4",
-  number: "04",
   hero: "Different problems,\ndifferent AI systems.",
   subtitle:
     "Sort the major learning styles, understand what feedback each one receives, and choose a sensible approach for a task.",
-  duration: "16–20 min",
+  duration: "15 min",
   hook: {
     question: "Does every AI model learn from correct answers?",
     options: ["Yes, all data must be labeled", "No, feedback can take several forms", "Only generative models learn"],
@@ -365,7 +214,6 @@ const m4: BeginnerLessonDefinition = {
   goals: [
     "Distinguish supervised, unsupervised, reinforcement, and generative systems",
     "Identify the kind of feedback each approach needs",
-    "Separate prediction systems from generation systems",
     "Choose an approach based on the problem and available evidence",
   ],
   visualSteps: [
@@ -401,23 +249,6 @@ const m4: BeginnerLessonDefinition = {
     },
     {
       id: "chapter-3",
-      eyebrow: "Predict or create",
-      title: "Discriminative and generative goals differ",
-      intro:
-        "A discriminative model draws boundaries or estimates targets. A generative model learns enough about the data pattern to produce or score possible examples.",
-      content: (
-        <CardGrid
-          items={[
-            { label: "Discriminative", title: "Choose among outcomes", text: "Is this spam? What price is likely? Which class fits?" },
-            { label: "Generative", title: "Produce a plausible example", text: "Write text, create an image, synthesize audio, or propose a design." },
-            { label: "Hybrid", title: "Systems can combine both", text: "A generated answer can still be ranked, filtered, or checked by other models." },
-            { label: "Reminder", title: "Generated is not guaranteed true", text: "Plausibility and factual accuracy are different properties." },
-          ]}
-        />
-      ),
-    },
-    {
-      id: "chapter-4",
       eyebrow: "Choose responsibly",
       title: "Start from the task, evidence, and cost of mistakes",
       intro:
@@ -470,17 +301,17 @@ const m4: BeginnerLessonDefinition = {
     ],
     completion: "You combined learning approaches around the evidence actually available.",
   },
-  previous: { id: "M3", title: "Neural Networks, Visually" },
-  next: { id: "M5", title: "AI in the Real World" },
+  previous: { id: "M2", title: "How Machines Learn" },
+  next: { id: "M4", title: "AI in the Real World" },
 };
 
-const m5: BeginnerLessonDefinition = {
-  moduleId: "M5",
-  number: "05",
+const m4: BeginnerLessonDefinition = {
+  moduleId: "M4",
+  number: "04",
   hero: "AI in the\nreal world.",
   subtitle:
     "Follow models from raw input to human decisions, examine where value appears, and notice where a technically accurate model can still fail.",
-  duration: "16–20 min",
+  duration: "15 min",
   hook: {
     question: "When an AI model makes a prediction, is the job finished?",
     options: ["Yes—the prediction is the product", "No—it must fit a larger human system", "Only if accuracy exceeds 50%"],
@@ -490,7 +321,6 @@ const m5: BeginnerLessonDefinition = {
   },
   goals: [
     "Trace input, model, output, and human action",
-    "Identify AI applications across several domains",
     "Explain why workflow fit matters alongside accuracy",
     "Recognize monitoring and feedback after deployment",
   ],
@@ -510,23 +340,6 @@ const m5: BeginnerLessonDefinition = {
     },
     {
       id: "chapter-2",
-      eyebrow: "Where value appears",
-      title: "AI can reduce effort, reveal patterns, or expand access",
-      intro:
-        "Useful applications usually help people notice, prioritize, search, forecast, personalize, or create. The benefit must be defined in the language of the real task.",
-      content: (
-        <CardGrid
-          items={[
-            { label: "Notice", title: "Detection", text: "Flag anomalies, defects, risks, or important items for review." },
-            { label: "Order", title: "Ranking", text: "Prioritize search results, recommendations, leads, or cases." },
-            { label: "Estimate", title: "Prediction", text: "Forecast demand, outcomes, timing, or resource needs." },
-            { label: "Assist", title: "Generation", text: "Draft, summarize, translate, prototype, or transform material." },
-          ]}
-        />
-      ),
-    },
-    {
-      id: "chapter-3",
       eyebrow: "Look past accuracy",
       title: "The same score can hide very different consequences",
       intro:
@@ -549,7 +362,7 @@ const m5: BeginnerLessonDefinition = {
       ),
     },
     {
-      id: "chapter-4",
+      id: "chapter-3",
       eyebrow: "After launch",
       title: "Deployed systems must be monitored",
       intro:
@@ -596,17 +409,17 @@ const m5: BeginnerLessonDefinition = {
     ],
     completion: "You evaluated an AI system as a workflow, not just a model.",
   },
-  previous: { id: "M4", title: "Types of AI Systems" },
-  next: { id: "M6", title: "Ethics & Society" },
+  previous: { id: "M3", title: "Types of AI Systems" },
+  next: { id: "M5", title: "Ethics & Society" },
 };
 
-const m6: BeginnerLessonDefinition = {
-  moduleId: "M6",
-  number: "06",
+const m5: BeginnerLessonDefinition = {
+  moduleId: "M5",
+  number: "05",
   hero: "Ethics,\nfairness & society.",
   subtitle:
     "Examine who benefits, who bears mistakes, how data reflects history, and why responsible AI is a design practice rather than a final checklist.",
-  duration: "20–25 min",
+  duration: "15 min",
   hook: {
     question: "Can a model be accurate overall and still treat groups unfairly?",
     options: ["No—accuracy guarantees fairness", "Yes—averages can hide unequal outcomes", "Only if the code crashes"],
@@ -618,7 +431,6 @@ const m6: BeginnerLessonDefinition = {
     "Identify bias across data, objectives, and deployment",
     "Compare outcomes across affected groups",
     "Recognize privacy, transparency, and accountability needs",
-    "Ask practical questions before and after deployment",
   ],
   visualSteps: [
     { label: "Who", title: "Map affected people", text: "Include users, non-users, workers, and communities." },
@@ -653,31 +465,6 @@ const m6: BeginnerLessonDefinition = {
     },
     {
       id: "chapter-3",
-      eyebrow: "Rights and safeguards",
-      title: "Privacy and transparency shape legitimate use",
-      intro:
-        "Useful data is not automatically appropriate data. People need understandable information about consequential systems and meaningful protection for sensitive information.",
-      content: (
-        <div className="grid gap-3 sm:grid-cols-3">
-          {[
-            { icon: Lock, title: "Privacy", text: "Collect only what is needed; control access, retention, and reuse." },
-            { icon: Eye, title: "Transparency", text: "Explain purpose, limitations, data use, and the role of automation." },
-            { icon: ShieldCheck, title: "Security", text: "Protect systems from theft, manipulation, and harmful access." },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="rounded-2xl border border-border bg-surface p-5">
-                <Icon size={22} className="text-beginner" />
-                <h3 className="mt-4 font-bold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{item.text}</p>
-              </div>
-            );
-          })}
-        </div>
-      ),
-    },
-    {
-      id: "chapter-4",
       eyebrow: "Responsibility",
       title: "Accountability requires a human process",
       intro:
@@ -730,17 +517,17 @@ const m6: BeginnerLessonDefinition = {
     ],
     completion: "You turned ethical principles into concrete design safeguards.",
   },
-  previous: { id: "M5", title: "AI in the Real World" },
-  next: { id: "M7", title: "Your First Steps with AI Tools" },
+  previous: { id: "M4", title: "AI in the Real World" },
+  next: { id: "M6", title: "Your First Steps with AI Tools" },
 };
 
-const m7: BeginnerLessonDefinition = {
-  moduleId: "M7",
-  number: "07",
+const m6: BeginnerLessonDefinition = {
+  moduleId: "M6",
+  number: "06",
   hero: "Work well with\nAI tools.",
   subtitle:
     "Choose the right task, write clearer prompts, verify important outputs, and build a small workflow that keeps you—not the tool—in control.",
-  duration: "16–20 min",
+  duration: "15 min",
   hook: {
     question: "What usually improves an AI tool's answer most?",
     options: ["A clear goal, context, and output format", "Typing in all capital letters", "Assuming the first answer is correct"],
@@ -751,8 +538,7 @@ const m7: BeginnerLessonDefinition = {
   goals: [
     "Match AI tools to suitable tasks",
     "Write prompts with goal, context, constraints, and format",
-    "Verify facts, calculations, sources, and assumptions",
-    "Protect sensitive information and keep human judgment",
+    "Verify important outputs and protect sensitive information",
   ],
   visualSteps: [
     { label: "Frame", title: "Define the job", text: "State the outcome instead of asking vaguely." },
@@ -792,42 +578,17 @@ const m7: BeginnerLessonDefinition = {
       intro:
         "AI can produce confident, polished material that contains invented facts, missing context, or subtle reasoning mistakes. Verification should match the risk.",
       content: (
-        <Flow
-          steps={[
-            { label: "Mark claims", text: "Identify facts, numbers, quotes, and assumptions." },
-            { label: "Check evidence", text: "Use primary or trusted independent sources." },
-            { label: "Revise", text: "Correct errors and ask a sharper follow-up." },
-          ]}
-        />
-      ),
-    },
-    {
-      id: "chapter-4",
-      eyebrow: "Build a safe workflow",
-      title: "Protect data and keep ownership of the result",
-      intro:
-        "Before pasting information into a tool, consider whether it contains personal, confidential, copyrighted, or security-sensitive material.",
-      content: (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              { icon: Lock, title: "Minimize data", text: "Remove names, secrets, and unnecessary sensitive details." },
-              { icon: Users, title: "Keep human review", text: "A person remains responsible for consequential outputs." },
-              { icon: CheckCircle2, title: "Record decisions", text: "Save useful prompts, sources, edits, and final reasoning." },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="rounded-2xl border border-border bg-surface p-5">
-                  <Icon size={22} className="text-beginner" />
-                  <h3 className="mt-4 font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-secondary">{item.text}</p>
-                </div>
-              );
-            })}
-          </div>
-          <Callout title="A productive loop" tone="green">
-            Frame the task → generate a draft → inspect weaknesses → verify
-            important claims → revise with your judgment.
+          <Flow
+            steps={[
+              { label: "Mark claims", text: "Identify facts, numbers, quotes, and assumptions." },
+              { label: "Check evidence", text: "Use primary or trusted independent sources." },
+              { label: "Revise", text: "Correct errors and ask a sharper follow-up." },
+            ]}
+          />
+          <Callout title="Keep the workflow safe" tone="green">
+            Remove sensitive details before sharing, verify important claims,
+            and keep a person responsible for the final result.
           </Callout>
         </>
       ),
@@ -864,7 +625,7 @@ const m7: BeginnerLessonDefinition = {
     ],
     completion: "You completed the Beginner track with a practical, human-led AI workflow.",
   },
-  previous: { id: "M6", title: "Ethics & Society" },
+  previous: { id: "M5", title: "Ethics & Society" },
 };
 
 export const otherBeginnerLessons: Record<string, BeginnerLessonDefinition> = {
@@ -873,5 +634,4 @@ export const otherBeginnerLessons: Record<string, BeginnerLessonDefinition> = {
   M4: m4,
   M5: m5,
   M6: m6,
-  M7: m7,
 };

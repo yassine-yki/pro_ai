@@ -31,16 +31,15 @@ test("beginner M1 includes visual interactions across the full learning journey"
   for (const interaction of [
     "AIOrNotChallenge",
     "LearningLoopPlayground",
-    "AIFamilyMap",
     "CapabilityExplorer",
-    "HistoryTimeline",
     "MissionBuilder",
     "KnowledgeCheck",
   ]) {
     assert.match(experience, new RegExp(interaction));
   }
 
-  assert.ok((experience.match(/<JourneyChapter/g) ?? []).length >= 7);
+  assert.ok((experience.match(/<JourneyChapter/g) ?? []).length >= 4);
+  assert.match(experience, /15 min/);
   assert.match(experience, /M2: How Machines Learn/);
 });
 
@@ -56,14 +55,15 @@ test("every remaining Beginner module has a dedicated lesson definition", async 
     readFile(new URL("app/tracks/[track]/[module]/page.tsx", root), "utf8"),
   ]);
 
-  for (let moduleNumber = 2; moduleNumber <= 7; moduleNumber += 1) {
+  for (let moduleNumber = 2; moduleNumber <= 6; moduleNumber += 1) {
     assert.match(definitions, new RegExp(`M${moduleNumber}: m${moduleNumber}`));
   }
 
+  assert.doesNotMatch(definitions, /Neural Networks|NeuronPlayground|M7: m7/);
   assert.match(route, /<BeginnerModuleExperience lesson=\{beginnerLesson\}/);
 });
 
-test("Beginner M2 through M7 each include a distinct interactive lab", async () => {
+test("Beginner M2 through M6 each include a distinct interactive lab", async () => {
   const [definitions, interactives] = await Promise.all([
     readFile(
       new URL(
@@ -83,7 +83,6 @@ test("Beginner M2 through M7 each include a distinct interactive lab", async () 
 
   for (const component of [
     "LearningExperiment",
-    "NeuronPlayground",
     "SystemTypeSorter",
     "ImpactExplorer",
     "FairnessPlayground",
@@ -93,6 +92,17 @@ test("Beginner M2 through M7 each include a distinct interactive lab", async () 
     assert.match(interactives, new RegExp(`function ${component}`));
   }
 
-  assert.ok((definitions.match(/mission:/g) ?? []).length >= 6);
-  assert.ok((definitions.match(/questions:/g) ?? []).length >= 6);
+  assert.doesNotMatch(interactives, /NeuronPlayground|artificial neuron/);
+  assert.ok((definitions.match(/mission:/g) ?? []).length >= 5);
+  assert.ok((definitions.match(/questions:/g) ?? []).length >= 5);
+});
+
+test("Beginner curriculum is six light 15-minute modules", async () => {
+  const track = JSON.parse(
+    await readFile(new URL("data/tracks/beginner.json", root), "utf8")
+  );
+
+  assert.equal(track.modules.length, 6);
+  assert.ok(track.modules.every((module) => module.time === "15 min"));
+  assert.ok(track.modules.every((module) => !/neural network/i.test(module.title)));
 });
